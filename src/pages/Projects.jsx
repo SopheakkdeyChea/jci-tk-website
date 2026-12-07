@@ -63,7 +63,7 @@ export default function Projects() {
                   {projects.map((pr, i) => (
                     <Fragment key={i}>
                       <article className="lift" style={{ display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "16px", overflow: "hidden" }}>
-                        <img src={pr.img} alt="" style={{ display: "block", width: "100%", height: "220px", objectFit: "cover" }} />
+                        <img loading="lazy" decoding="async" src={pr.img} alt="" style={{ display: "block", width: "100%", height: "220px", objectFit: "cover" }} />
                         <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "10px", padding: "20px" }}>
                           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                             <div style={{ padding: "4px 12px", borderRadius: "8px", background: "var(--tint)", color: "var(--tint-text)", fontSize: "13px", fontWeight: "700" }}>

@@ -58,7 +58,7 @@ export default function BannerSlideshow({ banners, heading, labels }) {
                   </div>
                   <div className={`bspot-pic n${Math.min(b.images.length, 3)}`}>
                     {b.images.slice(0, 3).map((src, k) => (
-                      <img key={src} src={src} alt={k === 0 ? (b.title || '') : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                      <img key={src} src={src} alt={k === 0 ? (b.title || '') : ''} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
                     ))}
                   </div>
                 </div>
@@ -71,7 +71,7 @@ export default function BannerSlideshow({ banners, heading, labels }) {
               <div className="bpic">
                 <img className="bimg" src={b.image} alt={b.title || ''}
                   style={{ objectPosition: `${b.focus} center`, transformOrigin: `${b.focus} center` }}
-                  loading={i === 0 ? 'eager' : 'lazy'} />
+                  loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
               </div>
               {hasText && (
                 <div className="bcap">

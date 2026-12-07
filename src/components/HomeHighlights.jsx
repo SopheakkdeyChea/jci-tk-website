@@ -62,7 +62,7 @@ export function FeaturedProjects() {
       {useContent().projects.slice(0, 3).map((p, i) => (
         <Link key={p.id ?? p.title} to={`${to('/projects')}?open=${i}`} className="cardlink" aria-label={p.title}>
         <article style={{ background: 'var(--surface)', borderRadius: 28, padding: '12px 12px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <img src={p.img} alt="" style={{ display: 'block', width: '100%', height: 240, objectFit: 'cover', borderRadius: 20 }} />
+          <img loading="lazy" decoding="async" src={p.img} alt="" style={{ display: 'block', width: '100%', height: 240, objectFit: 'cover', borderRadius: 20 }} />
           <div style={{ padding: '0 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={{ alignSelf: 'flex-start', display: 'inline-block', padding: '6px 14px', borderRadius: 99, background: 'var(--tint)', color: 'var(--tint-text)', fontSize: 14, fontWeight: 700 }}>{p.label}</span>
             <h3 style={{ margin: '4px 0 0', fontSize: 22, lineHeight: 1.5 }}>{p.title}</h3>
@@ -86,7 +86,7 @@ export function LatestNews() {
       {useContent().news.slice(0, 3).map((n, i) => (
         <Link key={n.id ?? n.title} to={`${to('/news')}?open=${i}`} className="cardlink" aria-label={n.title}>
         <article>
-          <img src={n.img} alt="" style={{ display: 'block', width: '100%', height: 210, objectFit: 'cover', borderRadius: 24 }} />
+          <img loading="lazy" decoding="async" src={n.img} alt="" style={{ display: 'block', width: '100%', height: 210, objectFit: 'cover', borderRadius: 24 }} />
           <div style={{ marginTop: 14, fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>{n.date}</div>
           <h3 style={{ margin: '4px 0 0', fontSize: 18, lineHeight: 1.6, color: 'var(--text)' }}>{n.title}</h3>
         </article>

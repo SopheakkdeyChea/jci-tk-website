@@ -46,7 +46,7 @@ export default function News() {
                 {news.map((n, i) => (
                   <Fragment key={i}>
                     <article className="lift" style={{ display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", overflow: "hidden" }}>
-                      <img src={n.img} alt="" style={{ display: "block", width: "100%", height: "210px", objectFit: "cover" }} />
+                      <img loading="lazy" decoding="async" src={n.img} alt="" style={{ display: "block", width: "100%", height: "210px", objectFit: "cover" }} />
                       <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "18px", flex: "1" }}>
                         <div style={{ fontSize: "14px", lineHeight: "1.6", color: "var(--muted)" }}>
                           {n.date}
