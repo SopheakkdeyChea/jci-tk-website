@@ -175,6 +175,20 @@ function boardPerson(row, lang) {
   };
 }
 
+function bannerItem(row, lang) {
+  const link = row.button_link || '';
+  return {
+    id: row.id,
+    image: row.image,
+    focus: row.focus || 'center',
+    title: text(row, 'title', lang),
+    subtitle: text(row, 'subtitle', lang),
+    button: text(row, 'button_text', lang),
+    link,
+    external: /^https?:\/\//i.test(link),
+  };
+}
+
 function fromApi(data, lang) {
   const events = data.events.map((row) => ({ row, item: eventItem(row, lang) }));
   const upcoming = events.filter((e) => e.row.date >= data.today).map((e) => e.item);
@@ -200,6 +214,7 @@ function fromApi(data, lang) {
   return {
     events: { upcoming, past },
     registerEvents: upcoming,
+    banners: (data.banners || []).map((row) => bannerItem(row, lang)),
     projects: data.projects.map((row) => projectItem(row, lang)),
     news: data.news.map((row) => newsItem(row, lang)),
     board: { years: years.length ? years : [latestYear], latestYear, people, messages },
@@ -248,6 +263,7 @@ function builtIn(lang) {
   return {
     events: km ? eventsKm : eventsEn,
     registerEvents: (km ? registerKm : registerEn).map((e) => ({ ...e, sample: true })),
+    banners: [],
     projects: km ? projectsKm : projectsEn,
     news: (km ? newsKm : newsEn).map((n) => ({ ...n, illustration: true, paragraphs: [n.p1, n.p2].filter(Boolean) })),
     board: { years: [2026, 2025, 2024, 2023, 2022, 2021, 2020], latestYear: 2026, people, messages: {} },

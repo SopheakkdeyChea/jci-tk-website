@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import SponsorLogo from '../components/SponsorLogo';
+import BannerSlideshow from '../components/BannerSlideshow';
 import { toLocalDigits } from '../utils/digits';
 import Loader from '../components/Loader';
 import { UpcomingEvents, FeaturedProjects, LatestNews } from '../components/HomeHighlights';
@@ -29,7 +30,7 @@ function SponsorGroup({ title, list, width, height }) {
 export default function Home() {
   const { lang, to } = useSite();
   const t = lang === 'km' ? km : en;
-  const { homeBoard: everyone, sponsors, stats } = useContent();
+  const { homeBoard: everyone, sponsors, stats, banners } = useContent();
   const stat = (key, designed) => (stats ? toLocalDigits(stats[key], lang) : designed);
   const tier = (name) => sponsors.filter((s) => s.tier === name);
   const [page, setPage] = useState(0);
@@ -51,6 +52,10 @@ export default function Home() {
 
   return (
     <>
+      {banners.length > 0 ? (
+        <BannerSlideshow banners={banners} heading={`${t.youngLeader} ${t.createsHistory}`}
+          labels={lang === 'km' ? { prev: 'មុន', next: 'បន្ទាប់', slide: 'ផ្ទាំង' } : { prev: 'Previous banner', next: 'Next banner', slide: 'Banner' }} />
+      ) : (
       <section className="hero">
         <img src="/images/hero.jpg" alt={t.jciToulKorkMembersGroup} />
         <div className="hero-text" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
@@ -78,6 +83,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
       <section className="stats-wrap" style={{ padding: "0 24px" }}>
         <div className="statbar" style={{ maxWidth: "1160px", margin: "0 auto" }}>
           <div className="stat">
