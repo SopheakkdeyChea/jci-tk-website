@@ -46,12 +46,17 @@ export default function BannerSlideshow({ banners, heading, labels }) {
           return (
             <div key={b.id} className={on ? 'bslide on' : 'bslide'} aria-hidden={!on}
               role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>
-              <img className="bimg" src={b.image} alt={b.title || ''} style={{ objectPosition: `${b.focus} center` }}
-                loading={i === 0 ? 'eager' : 'lazy'} />
+              <div className="bpic">
+                <img className="bimg" src={b.image} alt={b.title || ''}
+                  style={{ objectPosition: `${b.focus} center`, transformOrigin: `${b.focus} center` }}
+                  loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
               {hasText && (
-                <div className="btext">
-                  {b.title && <div className="btitle">{b.title}</div>}
-                  {b.subtitle && <p className="bsub">{b.subtitle}</p>}
+                <div className="bcap">
+                  <div className="bcap-text">
+                    {b.title && <div className="btitle">{b.title}</div>}
+                    {b.subtitle && <p className="bsub">{b.subtitle}</p>}
+                  </div>
                   {b.button && b.link && (b.external
                     ? <a className="bbtn" href={b.link} target="_blank" rel="noopener noreferrer">{b.button}</a>
                     : <Link className="bbtn" to={to(b.link)}>{b.button}</Link>)}
