@@ -161,10 +161,10 @@ main{background:radial-gradient(620px 460px at 0% 0%,var(--glow1),transparent 70
 }
 /* spotlight style: blue banner with a portrait */
 .bslide.spot{min-height:236px}
-.bspot{position:relative;flex:1;display:grid;grid-template-columns:46% 1fr;background:linear-gradient(245deg,#2B76E8 0%,#5A9AF3 55%,#9DC5FB 100%);overflow:hidden}
-.bspot::before,.bspot::after{content:"";position:absolute;top:-30%;height:170%;transform:rotate(-26deg);background:rgba(255,255,255,.16);pointer-events:none}
-.bspot::before{left:27%;width:9%}
-.bspot::after{left:38%;width:3.5%;background:rgba(255,255,255,.12)}
+.bspot{position:relative;flex:1;display:grid;grid-template-columns:46% 1fr;background:linear-gradient(115deg,#2B76E8 0%,#5A9AF3 55%,#9DC5FB 100%);overflow:hidden}
+.bspot::before,.bspot::after{content:"";position:absolute;top:-30%;height:170%;transform:rotate(26deg);background:rgba(255,255,255,.16);pointer-events:none}
+.bspot::before{right:27%;width:9%}
+.bspot::after{right:38%;width:3.5%;background:rgba(255,255,255,.12)}
 .bspot-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:34px 18px 18px 14px}
 .bspot .btitle{font-size:clamp(20px,5.6vw,26px);text-shadow:0 1px 8px rgba(7,20,43,.18)}
 .bspot .bsub{display:block;margin:0;font-size:13px;line-height:1.5;color:#EAF2FF}
