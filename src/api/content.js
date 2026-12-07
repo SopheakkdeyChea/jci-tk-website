@@ -171,6 +171,10 @@ function boardPerson(row, lang) {
     // the 2023 list was published without teams
     grp: row.year === 2023 ? (lang === 'km' ? 'គណៈកម្មាធិការ ២០២៣' : '2023 board') : (lang === 'km' ? GROUPS_KM[row.group] : row.group),
     duty: text(row, 'duty', lang),
+    occupation: text(row, 'occupation', lang),
+    memberSince: row.member_since ? toLocalDigits(row.member_since, lang) : '',
+    contact: row.contact || '',
+    bio: text(row, 'bio', lang),
     term: toLocalDigits(row.year, lang),
   };
 }

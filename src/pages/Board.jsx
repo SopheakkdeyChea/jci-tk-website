@@ -235,48 +235,62 @@ export default function Board() {
                         {cur.grp}
                       </dd>
                     </div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
-                      <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
-                        {t.occupationCompany}
-                      </dt>
-                      <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
-                        {t.toBeAdded}
-                      </dd>
-                    </div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
-                      <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
-                        {t.jciMemberSince}
-                      </dt>
-                      <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
-                        {t.toBeAdded}
-                      </dd>
-                    </div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
-                      <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
-                        {t.contact}
-                      </dt>
-                      <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
-                        {t.toBeAdded}
-                      </dd>
-                    </div>
+                    {cur.occupation && (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
+                        <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
+                          {t.occupationCompany}
+                        </dt>
+                        <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
+                          {cur.occupation}
+                        </dd>
+                      </div>
+                    )}
+                    {cur.memberSince && (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
+                        <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
+                          {t.jciMemberSince}
+                        </dt>
+                        <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
+                          {cur.memberSince}
+                        </dd>
+                      </div>
+                    )}
+                    {cur.contact && (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", padding: "12px 0", borderBottom: "1px solid var(--line)", lineHeight: "1.7" }}>
+                        <dt style={{ flex: "0 0 190px", color: "var(--muted)" }}>
+                          {t.contact}
+                        </dt>
+                        <dd style={{ margin: "0", fontWeight: "700", color: "var(--text)" }}>
+                          {cur.contact}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
                     <h2 style={{ margin: "0", fontSize: "20px", lineHeight: "1.5", color: "var(--text)" }}>
                       {t.aboutThisRole}
                     </h2>
-                    <span style={{ padding: "2px 10px", borderRadius: "6px", background: "#FFC53D", color: "#07142B", fontSize: "12px", fontWeight: "800" }}>
-                      {t.draftText}
-                    </span>
+                    {!cur.duty && (
+                      <span style={{ padding: "2px 10px", borderRadius: "6px", background: "#FFC53D", color: "#07142B", fontSize: "12px", fontWeight: "800" }}>
+                        {t.draftText}
+                      </span>
+                    )}
                   </div>
                   <p style={{ margin: "0", lineHeight: "1.8", color: "var(--muted)" }}>
                     {cur.duty || t.toBeAdded}
                   </p>
-                  <h2 style={{ margin: "0", fontSize: "20px", lineHeight: "1.5", color: "var(--text)" }}>
-                    {t.biography}
-                  </h2>
-                  <p style={{ margin: "0", lineHeight: "1.8", color: "var(--muted)" }}>
-                    {t.toBeAdded}
-                  </p>
+                  {cur.bio && (
+                    <>
+                      <h2 style={{ margin: "0", fontSize: "20px", lineHeight: "1.5", color: "var(--text)" }}>
+                        {t.biography}
+                      </h2>
+                      {cur.bio.split(/\r?\n\s*\r?\n/).filter((x) => x.trim()).map((para, i) => (
+                        <p key={i} style={{ margin: "0", lineHeight: "1.8", color: "var(--muted)" }}>
+                          {para}
+                        </p>
+                      ))}
+                    </>
+                  )}
                 </div>
               </article>
               <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
