@@ -184,6 +184,24 @@ main{background:radial-gradient(620px 460px at 0% 0%,var(--glow1),transparent 70
   .bspot .bbtn{min-height:50px;padding:0 28px;font-size:16px}
   .bspot-pic img{object-position:center 8%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
 }
+/* rings style: blue banner, white rings, photo on the left */
+.bslide.ring{min-height:236px}
+.bring{position:relative;flex:1;display:grid;grid-template-columns:44% 1fr;background:linear-gradient(120deg,#2B76E8 0%,#4A8DF0 60%,#6AA6F6 100%);overflow:hidden;font-size:clamp(5px,1.55vw,9px)}
+.bring::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 0% 100%,transparent 0 14em,rgba(255,255,255,.2) 14em 16.5em,transparent 16.5em 24em);-webkit-mask-image:conic-gradient(from 0deg at 0% 100%,#000 0 24deg,transparent 24deg 27deg,#000 27deg 55deg,transparent 55deg 59deg,#000 59deg 90deg,transparent 90deg);mask-image:conic-gradient(from 0deg at 0% 100%,#000 0 24deg,transparent 24deg 27deg,#000 27deg 55deg,transparent 55deg 59deg,#000 59deg 90deg,transparent 90deg)}
+.bring-pic{position:relative;z-index:1;display:flex;align-items:flex-end;min-height:0}
+.bring-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%;clip-path:ellipse(112% 108% at 0 100%)}
+.bring-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:30px 18px 18px 14px;font-size:16px}
+.bring .btitle{font-size:clamp(20px,5.6vw,26px);text-shadow:0 1px 8px rgba(7,20,43,.18)}
+.bring .bsub{display:block;margin:0;font-size:13px;line-height:1.5;color:#EAF2FF}
+.bring .bbtn{background:#FFC53D;color:#07142B;min-height:40px;padding:0 16px;font-size:14px;border-radius:999px;box-shadow:0 4px 14px rgba(7,20,43,.18)}
+@media (min-width:760px){
+  .bslide.ring{min-height:0}
+  .bring{aspect-ratio:12/5;grid-template-columns:42% 1fr}
+  .bring-text{gap:16px;padding:30px clamp(28px,6vw,96px) 50px 0;font-size:16px}
+  .bring .btitle{font-size:clamp(30px,3.9vw,56px);line-height:1.2}
+  .bring .bsub{font-size:clamp(15px,1.5vw,20px);max-width:34em}
+  .bring .bbtn{min-height:50px;padding:0 28px;font-size:16px}
+}
 @media (prefers-reduced-motion:reduce){.bslide{transition:none}.bslide.on .bimg{animation:none}}
 
 

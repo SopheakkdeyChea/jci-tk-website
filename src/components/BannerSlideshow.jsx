@@ -65,6 +65,23 @@ export default function BannerSlideshow({ banners, heading, labels }) {
               </div>
             );
           }
+          if (b.style === 'rings') {
+            return (
+              <div key={b.id} className={on ? 'bslide ring on' : 'bslide ring'} aria-hidden={!on}
+                role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>
+                <div className="bring">
+                  <div className="bring-pic">
+                    <img src={b.image} alt={b.title || ''} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
+                  </div>
+                  <div className="bring-text">
+                    {b.title && <div className="btitle">{b.title}</div>}
+                    {b.subtitle && <p className="bsub">{b.subtitle}</p>}
+                    {action}
+                  </div>
+                </div>
+              </div>
+            );
+          }
           return (
             <div key={b.id} className={on ? 'bslide on' : 'bslide'} aria-hidden={!on}
               role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>

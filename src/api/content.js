@@ -186,7 +186,7 @@ function bannerItem(row, lang) {
     image: row.image,
     images: row.images && row.images.length ? row.images : [row.image],
     focus: row.focus || 'center',
-    style: row.style === 'spotlight' ? 'spotlight' : 'photo',
+    style: ['spotlight', 'rings'].includes(row.style) ? row.style : 'photo',
     title: text(row, 'title', lang),
     subtitle: text(row, 'subtitle', lang),
     button: text(row, 'button_text', lang),
