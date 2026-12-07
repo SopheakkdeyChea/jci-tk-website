@@ -1,0 +1,261 @@
+// Single place where pages get their content.
+// With VITE_API_URL set, content comes from the Django API (what is saved in the admin).
+// Without it, or when the API cannot be reached, the built-in copy in src/data is shown.
+import eventsEn from '../data/en/events.json';
+import eventsKm from '../data/km/events.json';
+import projectsEn from '../data/en/projects.json';
+import projectsKm from '../data/km/projects.json';
+import newsEn from '../data/en/news.json';
+import newsKm from '../data/km/news.json';
+import boardEn from '../data/en/board.json';
+import boardKm from '../data/km/board.json';
+import homeBoardEn from '../data/en/homeBoard.json';
+import homeBoardKm from '../data/km/homeBoard.json';
+import registerEn from '../data/en/registerEvents.json';
+import registerKm from '../data/km/registerEvents.json';
+import { CONTACT, SOCIAL_LINKS } from '../config';
+import { toLocalDigits } from '../utils/digits';
+
+const BASE = import.meta.env.VITE_API_URL;
+const TIMEOUT_MS = 6000;
+
+/** Everything the admin has published, or null when the built-in copy should be used. */
+export async function loadContent() {
+  if (!BASE) return null;
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(`${BASE.replace(/\/$/, '')}/api/public/content/`, { signal: abort.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.events) || !Array.isArray(data.board)) throw new Error('Unexpected response');
+    return data;
+  } catch (error) {
+    console.warn('Showing built-in content: the API could not be read.', error);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ---------- wording the API does not send ---------- */
+
+const MONTHS = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  km: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'],
+};
+
+const EVENT_LABELS = {
+  en: { training: 'Training', members: 'Members', community: 'Community', business: 'Business', international: 'International' },
+  km: { training: 'ការបណ្ដុះបណ្ដាល', members: 'សមាជិក', community: 'សហគមន៍', business: 'ធុរកិច្ច', international: 'អន្តរជាតិ' },
+};
+
+const PROJECT_LABELS = {
+  en: { training: 'Individual Development', community: 'Community Impact', business: 'Business', international: 'International' },
+  km: { training: 'ការអភិវឌ្ឍបុគ្គល', community: 'ផលប៉ះពាល់សហគមន៍', business: 'ធុរកិច្ច', international: 'អន្តរជាតិ' },
+};
+
+const PROJECT_STATUS_KM = { Planned: 'គ្រោងទុក', Ongoing: 'កំពុងដំណើរការ', Completed: 'បានបញ្ចប់' };
+
+export const BOARD_GROUPS = ['Executive officers', 'Vice Presidents', 'Advisors and committee', 'Directors'];
+
+const GROUPS_KM = {
+  'Executive officers': 'មន្ត្រីប្រតិបត្តិ',
+  'Vice Presidents': 'អនុប្រធាន',
+  'Advisors and committee': 'ទីប្រឹក្សា និងគណៈកម្មការ',
+  Directors: 'នាយក',
+};
+
+/** The Khmer text on Khmer pages when it has been filled in, otherwise the English one. */
+const text = (row, field, lang) => (lang === 'km' && row[`${field}_kh`]) || row[field] || '';
+
+const dateParts = (iso) => iso.split('-').map(Number);
+
+function longDate(iso, lang) {
+  const [y, m, d] = dateParts(iso);
+  return lang === 'km'
+    ? `ថ្ងៃទី${toLocalDigits(d, lang)} ខែ${MONTHS.km[m - 1]} ឆ្នាំ${toLocalDigits(y, lang)}`
+    : `${d} ${MONTHS.en[m - 1]} ${y}`;
+}
+
+function shortDate(iso) {
+  const [y, m, d] = dateParts(iso);
+  return `${toLocalDigits(d, 'km')} ${MONTHS.km[m - 1]} ${toLocalDigits(y, 'km')}`;
+}
+
+function clockTime(time, lang) {
+  const [h, min] = time.split(':').map(Number);
+  const h12 = h % 12 || 12;
+  const mm = String(min).padStart(2, '0');
+  if (lang !== 'km') return `${h12}:${mm} ${h < 12 ? 'AM' : 'PM'}`;
+  const period = h < 12 ? 'ព្រឹក' : h < 17 ? 'រសៀល' : 'ល្ងាច';
+  return `ម៉ោង ${toLocalDigits(`${h12}`, lang)}៖${toLocalDigits(mm, lang)} ${period}`;
+}
+
+/* ---------- API rows → the shapes the pages draw ---------- */
+
+function eventItem(row, lang) {
+  const [, m, d] = dateParts(row.date);
+  const cat = row.category.toLowerCase();
+  const when = [longDate(row.date, lang), row.time && clockTime(row.time, lang)].filter(Boolean);
+  const venue = text(row, 'venue', lang);
+  return {
+    id: row.id,
+    cat,
+    label: EVENT_LABELS[lang][cat] || row.category,
+    d: toLocalDigits(String(d).padStart(2, '0'), lang),
+    m: lang === 'km' ? MONTHS.km[m - 1] : MONTHS.en[m - 1].slice(0, 3).toUpperCase(),
+    title: text(row, 'title', lang),
+    meta: [when.join(lang === 'km' ? ' ' : ', '), venue].filter(Boolean).join(' · '),
+    url: row.link,
+    hasUrl: Boolean(row.link),
+    noUrl: !row.link,
+    sample: row.sample,
+    full: row.full,
+  };
+}
+
+function projectCategory(area) {
+  const value = area.toLowerCase();
+  if (value.includes('individual') || value.includes('training')) return 'training';
+  if (value.includes('business')) return 'business';
+  if (value.includes('international')) return 'international';
+  return 'community';
+}
+
+function projectItem(row, lang) {
+  const cat = projectCategory(row.area);
+  const status = row.status === 'Not set' ? '—' : row.status;
+  return {
+    id: row.id,
+    cat,
+    label: PROJECT_LABELS[lang][cat],
+    title: text(row, 'title', lang),
+    short: text(row, 'short', lang),
+    body: text(row, 'body', lang),
+    status: (lang === 'km' && PROJECT_STATUS_KM[status]) || status,
+    date: text(row, 'year', lang) || '—',
+    place: text(row, 'place', lang) || '—',
+    url: row.link,
+    hasUrl: Boolean(row.link),
+    sample: row.sample,
+    img: row.image || '/images/projects/green.svg',
+  };
+}
+
+function newsItem(row, lang) {
+  const img = row.image || '/images/projects/green.svg';
+  return {
+    id: row.id,
+    img,
+    illustration: !row.image || row.image.endsWith('.svg'),
+    date: lang === 'km' ? shortDate(row.date) : longDate(row.date, lang),
+    title: text(row, 'title', lang),
+    excerpt: text(row, 'excerpt', lang),
+    paragraphs: text(row, 'body', lang).split(/\r?\n\s*\r?\n/).filter((p) => p.trim()),
+    src: text(row, 'source', lang),
+    url: row.link,
+  };
+}
+
+function boardPerson(row, lang) {
+  return {
+    id: row.id,
+    year: row.year,
+    group: row.group,
+    order: row.order,
+    photo: row.photo || '/images/avatar.svg',
+    name: text(row, 'name', lang),
+    role: text(row, 'role', lang),
+    // the 2023 list was published without teams
+    grp: row.year === 2023 ? (lang === 'km' ? 'គណៈកម្មាធិការ ២០២៣' : '2023 board') : (lang === 'km' ? GROUPS_KM[row.group] : row.group),
+    duty: text(row, 'duty', lang),
+    term: toLocalDigits(row.year, lang),
+  };
+}
+
+function fromApi(data, lang) {
+  const events = data.events.map((row) => ({ row, item: eventItem(row, lang) }));
+  const upcoming = events.filter((e) => e.row.date >= data.today).map((e) => e.item);
+  const past = events.filter((e) => e.row.date < data.today).map((e) => e.item).reverse();
+
+  // by group, then by the "order" number set in the admin
+  const people = data.board
+    .map((row) => boardPerson(row, lang))
+    .sort((a, b) => BOARD_GROUPS.indexOf(a.group) - BOARD_GROUPS.indexOf(b.group) || a.order - b.order || a.id - b.id);
+  const years = [...data.board_years].sort((a, b) => b - a);
+  const latestYear = years.find((y) => people.some((p) => p.year === y)) ?? years[0] ?? new Date().getFullYear();
+
+  const messages = Object.fromEntries(data.president_messages.map((m) => {
+    const km = lang === 'km';
+    return [m.year, {
+      personId: m.president,
+      head: (km && m.head_kh) || m.head_en,
+      body: (km && m.body_kh) || m.body_en,
+    }];
+  }));
+
+  const settings = data.settings;
+  return {
+    events: { upcoming, past },
+    registerEvents: upcoming,
+    projects: data.projects.map((row) => projectItem(row, lang)),
+    news: data.news.map((row) => newsItem(row, lang)),
+    board: { years: years.length ? years : [latestYear], latestYear, people, messages },
+    homeBoard: people.filter((p) => p.year === latestYear),
+    sponsors: data.sponsors.map((s) => ({ name: s.name, tier: s.tier, logo: s.logo })),
+    stats: {
+      members: settings.stat_members,
+      projects: settings.stat_projects,
+      events: settings.stat_events,
+      partners: settings.stat_partners,
+    },
+    contact: { address: settings.address, phone: settings.phone, email: settings.email },
+    social: {
+      Facebook: settings.facebook,
+      Instagram: settings.instagram,
+      YouTube: settings.youtube,
+      TikTok: settings.tiktok,
+      Telegram: settings.telegram,
+    },
+  };
+}
+
+/* ---------- built-in copy, in the same shapes ---------- */
+
+// Positions in board.json, by group, in display order.
+const STATIC_BOARD = {
+  2026: [[0, 1, 3, 2, 4, 9], [5, 6, 7, 8], [10, 11, 12], [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]],
+  2023: [[26, 27, 28, 29, 30, 31, 32, 33, 34, 35]],
+};
+
+const STATIC_SPONSORS = [
+  ['Khmer Enterprise', 'National Partner', 'khmer-enterprise'],
+  ['CAM-Paint', 'Main Sponsor', 'cam-paint'],
+  ['Sambath Printing', 'In-Kind Sponsor', 'sambath-printing'],
+  ['Aspiring Consultancy and Training', 'In-Kind Sponsor', 'aspiring'],
+  ['Amazon Media', 'In-Kind Sponsor', 'amazon-media'],
+  ['Oudong Express', 'In-Kind Sponsor', 'oudong-express'],
+].map(([name, tier, file]) => ({ name, tier, logo: `/images/sponsors/${file}.png` }));
+
+function builtIn(lang) {
+  const km = lang === 'km';
+  const board = km ? boardKm : boardEn;
+  const people = Object.entries(STATIC_BOARD).flatMap(([year, groups]) =>
+    groups.flatMap((ids, group) => ids.map((i) => ({ ...board[i], id: i, year: Number(year), group: BOARD_GROUPS[group] }))),
+  );
+  return {
+    events: km ? eventsKm : eventsEn,
+    registerEvents: (km ? registerKm : registerEn).map((e) => ({ ...e, sample: true })),
+    projects: km ? projectsKm : projectsEn,
+    news: (km ? newsKm : newsEn).map((n) => ({ ...n, illustration: true, paragraphs: [n.p1, n.p2].filter(Boolean) })),
+    board: { years: [2026, 2025, 2024, 2023, 2022, 2021, 2020], latestYear: 2026, people, messages: {} },
+    homeBoard: km ? homeBoardKm : homeBoardEn,
+    sponsors: STATIC_SPONSORS,
+    stats: null, // the home page keeps its designed wording
+    contact: CONTACT,
+    social: SOCIAL_LINKS,
+  };
+}
+
+export const buildContent = (data, lang) => (data ? fromApi(data, lang) : builtIn(lang));

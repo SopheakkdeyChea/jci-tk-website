@@ -1,0 +1,100 @@
+[
+  {
+    "d": "12",
+    "m": "DEC",
+    "title": "Public Speaking Workshop",
+    "meta": "12 December 2026, 8:30 AM · Sample venue",
+    "label": "Training"
+  },
+  {
+    "d": "19",
+    "m": "DEC",
+    "title": "Monthly General Meeting",
+    "meta": "19 December 2026, 8:30 AM · Sample venue",
+    "label": "Members"
+  },
+  {
+    "d": "27",
+    "m": "DEC",
+    "title": "Tree Planting Day",
+    "meta": "27 December 2026, 8:30 AM · Sample venue",
+    "label": "Community"
+  },
+  {
+    "d": "09",
+    "m": "JAN",
+    "title": "Business Networking Night",
+    "meta": "9 January 2027, 8:30 AM · Sample venue",
+    "label": "Business"
+  },
+  {
+    "d": "16",
+    "m": "JAN",
+    "title": "Project Management Training",
+    "meta": "16 January 2027, 8:30 AM · Sample venue",
+    "label": "Training"
+  },
+  {
+    "d": "23",
+    "m": "JAN",
+    "title": "Twinning Chapter Visit",
+    "meta": "23 January 2027, 8:30 AM · Sample venue",
+    "label": "International"
+  },
+  {
+    "d": "30",
+    "m": "JAN",
+    "title": "Annual Planning Retreat",
+    "meta": "30 January 2027, 8:30 AM · Sample venue",
+    "label": "Members"
+  },
+  {
+    "d": "06",
+    "m": "FEB",
+    "title": "Blood Donation Drive",
+    "meta": "6 February 2027, 8:30 AM · Sample venue",
+    "label": "Community"
+  },
+  {
+    "d": "13",
+    "m": "FEB",
+    "title": "Time Management Workshop",
+    "meta": "13 February 2027, 8:30 AM · Sample venue",
+    "label": "Training"
+  },
+  {
+    "d": "20",
+    "m": "FEB",
+    "title": "Startup Pitch Practice",
+    "meta": "20 February 2027, 8:30 AM · Sample venue",
+    "label": "Business"
+  },
+  {
+    "d": "27",
+    "m": "FEB",
+    "title": "Regional Conference Briefing",
+    "meta": "27 February 2027, 8:30 AM · Sample venue",
+    "label": "International"
+  },
+  {
+    "d": "06",
+    "m": "MAR",
+    "title": "Neighbourhood Clean-up",
+    "meta": "6 March 2027, 8:30 AM · Sample venue",
+    "label": "Community"
+  },
+  {
+    "d": "13",
+    "m": "MAR",
+    "title": "Chapter Social Evening",
+    "meta": "13 March 2027, 8:30 AM · Sample venue",
+    "label": "Members"
+  },
+  {
+    "d": "20",
+    "m": "MAR",
+    "title": "Debate Practice Session",
+    "meta": "20 March 2027, 8:30 AM · Sample venue",
+    "label": "Training"
+  }
+]
