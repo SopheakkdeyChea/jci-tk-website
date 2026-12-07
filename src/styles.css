@@ -162,10 +162,9 @@ main{background:radial-gradient(620px 460px at 0% 0%,var(--glow1),transparent 70
 /* spotlight style: blue banner with a portrait */
 .bslide.spot{min-height:236px}
 .bspot{position:relative;flex:1;display:grid;grid-template-columns:1fr 46%;background:linear-gradient(115deg,#2B76E8 0%,#5A9AF3 55%,#9DC5FB 100%);overflow:hidden}
-.bspot::before,.bspot::after{content:"";position:absolute;top:-30%;height:170%;transform:rotate(26deg);background:rgba(255,255,255,.16);pointer-events:none}
-.bspot::before{right:27%;width:9%}
-.bspot::after{right:38%;width:3.5%;background:rgba(255,255,255,.12)}
-.bspot-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:34px 8px 18px 18px}
+.bspot{font-size:clamp(5px,1.55vw,9px)}
+.bspot::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 0% 100%,transparent 0 14em,rgba(255,255,255,.2) 14em 16.5em,transparent 16.5em 24em);-webkit-mask-image:conic-gradient(from 0deg at 0% 100%,#000 0 24deg,transparent 24deg 27deg,#000 27deg 55deg,transparent 55deg 59deg,#000 59deg 90deg,transparent 90deg);mask-image:conic-gradient(from 0deg at 0% 100%,#000 0 24deg,transparent 24deg 27deg,#000 27deg 55deg,transparent 55deg 59deg,#000 59deg 90deg,transparent 90deg)}
+.bspot-text{font-size:16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:34px 8px 18px 18px}
 .bspot .btitle{font-size:clamp(20px,5.6vw,26px);text-shadow:0 1px 8px rgba(7,20,43,.18)}
 .bspot .bsub{display:block;margin:0;font-size:13px;line-height:1.5;color:#EAF2FF}
 .bspot .bbtn{background:#fff;color:#0B4FB8;min-height:40px;padding:0 16px;font-size:14px;border-radius:999px;box-shadow:0 4px 14px rgba(7,20,43,.18)}
