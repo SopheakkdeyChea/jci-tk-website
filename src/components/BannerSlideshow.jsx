@@ -43,6 +43,26 @@ export default function BannerSlideshow({ banners, heading, labels }) {
         {banners.map((b, i) => {
           const on = i === index;
           const hasText = b.title || b.subtitle || (b.button && b.link);
+          const action = b.button && b.link && (b.external
+            ? <a className="bbtn" href={b.link} target="_blank" rel="noopener noreferrer">{b.button}</a>
+            : <Link className="bbtn" to={to(b.link)}>{b.button}</Link>);
+          if (b.style === 'spotlight') {
+            return (
+              <div key={b.id} className={on ? 'bslide spot on' : 'bslide spot'} aria-hidden={!on}
+                role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>
+                <div className="bspot">
+                  <div className="bspot-text">
+                    {b.title && <div className="btitle">{b.title}</div>}
+                    {b.subtitle && <p className="bsub">{b.subtitle}</p>}
+                    {action}
+                  </div>
+                  <div className="bspot-pic">
+                    <img src={b.image} alt={b.title || ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                  </div>
+                </div>
+              </div>
+            );
+          }
           return (
             <div key={b.id} className={on ? 'bslide on' : 'bslide'} aria-hidden={!on}
               role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>
@@ -57,9 +77,7 @@ export default function BannerSlideshow({ banners, heading, labels }) {
                     {b.title && <div className="btitle">{b.title}</div>}
                     {b.subtitle && <p className="bsub">{b.subtitle}</p>}
                   </div>
-                  {b.button && b.link && (b.external
-                    ? <a className="bbtn" href={b.link} target="_blank" rel="noopener noreferrer">{b.button}</a>
-                    : <Link className="bbtn" to={to(b.link)}>{b.button}</Link>)}
+                  {action}
                 </div>
               )}
             </div>
