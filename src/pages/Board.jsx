@@ -207,7 +207,7 @@ export default function Board() {
                 {t.allBoardMembers}
               </button>
               <article style={{ display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "flex-start", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "24px" }}>
-                <img src={cur.photo} alt={cur.name} style={{ display: "block", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top", borderRadius: "14px" }} />
+                <img src={cur.photo} alt={cur.name} style={{ display: "block", margin: "0 auto", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top", borderRadius: "14px" }} />
                 <div style={{ flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
                   <h1 style={{ margin: "0", fontSize: "clamp(28px,4vw,40px)", lineHeight: "1.4", fontWeight: "800", color: "var(--text)" }}>
                     {cur.name}
