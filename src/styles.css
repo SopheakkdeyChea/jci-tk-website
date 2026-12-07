@@ -170,10 +170,14 @@ main{background:radial-gradient(620px 460px at 0% 0%,var(--glow1),transparent 70
 .bspot .bsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13px;line-height:1.5;color:#EAF2FF}
 .bspot .bbtn{background:#fff;color:#0B4FB8;min-height:40px;padding:0 16px;font-size:14px;border-radius:999px;box-shadow:0 4px 14px rgba(7,20,43,.18)}
 .bspot-pic{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;min-height:0}
-.bspot-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.bspot-pic img{display:block;flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.bspot-pic img+img{margin-left:-9%}
+.bspot-pic.n2,.bspot-pic.n3{margin-left:-4%}
 @media (min-width:760px){
   .bslide.spot{min-height:0}
   .bspot{aspect-ratio:12/5;grid-template-columns:1fr 33%}
+  .bspot:has(.n2){grid-template-columns:1fr 46%}
+  .bspot:has(.n3){grid-template-columns:1fr 58%}
   .bspot-text{gap:16px;padding:30px 0 50px clamp(28px,6vw,96px)}
   .bspot .btitle{font-size:clamp(30px,3.9vw,56px);line-height:1.2;-webkit-line-clamp:3}
   .bspot .bsub{font-size:clamp(15px,1.5vw,20px);max-width:34em}

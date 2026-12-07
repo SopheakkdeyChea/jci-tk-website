@@ -56,8 +56,10 @@ export default function BannerSlideshow({ banners, heading, labels }) {
                     {b.subtitle && <p className="bsub">{b.subtitle}</p>}
                     {action}
                   </div>
-                  <div className="bspot-pic">
-                    <img src={b.image} alt={b.title || ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                  <div className={`bspot-pic n${Math.min(b.images.length, 3)}`}>
+                    {b.images.slice(0, 3).map((src, k) => (
+                      <img key={src} src={src} alt={k === 0 ? (b.title || '') : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                    ))}
                   </div>
                 </div>
               </div>
