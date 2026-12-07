@@ -30,8 +30,7 @@ function SponsorGroup({ title, list, width, height }) {
 export default function Home() {
   const { lang, to } = useSite();
   const t = lang === 'km' ? km : en;
-  const { homeBoard: everyone, sponsors, stats, banners, events } = useContent();
-  const next = events?.upcoming?.find((e) => !e.sample);
+  const { homeBoard: everyone, sponsors, stats, banners } = useContent();
   const stat = (key, designed) => (stats ? toLocalDigits(stats[key], lang) : designed);
   const tier = (name) => sponsors.filter((s) => s.tier === name);
   const [page, setPage] = useState(0);
@@ -84,21 +83,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      )}
-      {next && (
-        <div className="nextev">
-          <div className="nextev-in">
-            <div className="nextev-date" aria-hidden="true"><small>{next.m}</small><b>{next.d}</b></div>
-            <div className="nextev-main">
-              <span className="nextev-tag">{lang === 'km' ? 'កម្មវិធីបន្ទាប់' : 'Next event'}</span>
-              <span className="nextev-title">{next.title}</span>
-              {next.meta && <span className="nextev-meta">{next.meta}</span>}
-            </div>
-            <Link className="nextev-go" to={`${to('/register')}?event=${next.id}`}>
-              {lang === 'km' ? 'ចុះឈ្មោះ' : 'Register'} →
-            </Link>
-          </div>
-        </div>
       )}
       <section className="stats-wrap" style={{ padding: "0 24px" }}>
         <div className="statbar" style={{ maxWidth: "1160px", margin: "0 auto" }}>
