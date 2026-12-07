@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
@@ -11,13 +11,14 @@ export default function Projects() {
   const { lang, to } = useSite();
   const t = lang === 'km' ? km : en;
   const all = useContent().projects;
-  const [openId, setOpenId] = useState(-1);
+  const [params, setParams] = useSearchParams();
+  const [openId, setOpenId] = useState(() => { const n = Number(params.get('open')); return Number.isInteger(n) && n >= 0 && n < all.length && params.get('open') !== null ? n : -1; });
   const list = usePagedFilter(all.map((p, id) => ({ ...p, open: () => setOpenId(id) })), 6, lang);
   const { items: projects, empty, pages, paged, atFirst, atLast, goPrev, goNext } = list;
   const isList = openId < 0 || all.length === 0;
   const isDetail = !isList;
   const cur = all[openId] || all[0];
-  const close = () => setOpenId(-1);
+  const close = () => { setOpenId(-1); if (params.has('open')) setParams({}, { replace: true }); };
   const [on_all, on_training, on_community, on_business, on_international] =
     ['all', 'training', 'community', 'business', 'international'].map((k) => list.category === k);
   const [pick_all, pick_training, pick_community, pick_business, pick_international] =

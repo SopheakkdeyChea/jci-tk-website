@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
@@ -13,8 +13,10 @@ export default function Board() {
   const { lang, to } = useSite();
   const t = lang === 'km' ? km : en;
   const { board } = useContent();
-  const [year, setYear] = useState(board.latestYear);
-  const [openId, setOpen] = useState(-1);
+  const [params, setParams] = useSearchParams();
+  const wanted = board.people.find((p) => String(p.id) === params.get('person') && (!params.get('year') || String(p.year) === params.get('year')));
+  const [year, setYear] = useState(wanted ? wanted.year : board.latestYear);
+  const [openId, setOpen] = useState(wanted ? wanted.id : -1);
   const [group, setGroup] = useState('all');
   const [yearsOpen, setYearsOpen] = useState(false);
 
@@ -56,7 +58,7 @@ export default function Board() {
   const isDetail = people.some((p) => p.id === openId);
   const isList = !isDetail;
   const cur = people.find((p) => p.id === openId);
-  const close = () => setOpen(-1);
+  const close = () => { setOpen(-1); if (params.has('person')) setParams({}, { replace: true }); };
   const step = (d) => () => {
     const at = people.findIndex((p) => p.id === openId);
     setOpen(people[(at + d + people.length) % people.length].id);

@@ -209,6 +209,7 @@ export default function Home() {
               <div className="homeboard" aria-live="polite">
                 {members.map((m, i) => (
                   <Fragment key={i}>
+                    <Link className="cardlink" to={`${to("/board")}?person=${m.id}&year=${m.year}`} aria-label={m.name}>
                     <div style={{ position: "relative" }}>
                       <img src={m.photo} alt={m.name} style={{ display: "block", width: "100%", height: "360px", objectFit: "cover", objectPosition: "top", borderRadius: "28px" }} />
                       <div style={{ position: "absolute", left: "12px", right: "12px", bottom: "12px", background: "var(--surface)", borderRadius: "18px", padding: "12px 16px" }}>
@@ -220,12 +221,14 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
+                    </Link>
                   </Fragment>
                 ))}
               </div>
               <div className="bdswipe" tabIndex={0} role="group" aria-label={t.boardMembers}>
                 {everyone.map((m, i) => (
                   <Fragment key={i}>
+                    <Link className="cardlink" to={`${to("/board")}?person=${m.id}&year=${m.year}`} aria-label={m.name}>
                     <div style={{ position: "relative" }}>
                       <img loading="lazy" src={m.photo} alt={m.name} style={{ display: "block", width: "100%", height: "360px", objectFit: "cover", objectPosition: "top", borderRadius: "28px" }} />
                       <div style={{ position: "absolute", left: "12px", right: "12px", bottom: "12px", background: "var(--surface)", borderRadius: "18px", padding: "12px 16px" }}>
@@ -237,6 +240,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
+                    </Link>
                   </Fragment>
                 ))}
               </div>

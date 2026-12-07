@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
@@ -12,7 +12,8 @@ export default function News() {
   const t = lang === 'km' ? km : en;
   const items = useContent().news;
   const [page, setPage] = useState(1);
-  const [openId, setOpenId] = useState(-1);
+  const [params, setParams] = useSearchParams();
+  const [openId, setOpenId] = useState(() => { const n = Number(params.get('open')); return Number.isInteger(n) && n >= 0 && n < items.length && params.get('open') !== null ? n : -1; });
   const size = 3;
   const news = items.map((x, i) => ({ ...x, open: () => setOpenId(i) })).slice((page - 1) * size, page * size);
   const pages = Array.from({ length: Math.ceil(items.length / size) }, (_, i) => {
@@ -22,7 +23,7 @@ export default function News() {
   const isList = openId < 0 || items.length === 0;
   const isDetail = !isList;
   const cur = items[openId] || items[0];
-  const close = () => setOpenId(-1);
+  const close = () => { setOpenId(-1); if (params.has('open')) setParams({}, { replace: true }); };
 
   return (
     <>
