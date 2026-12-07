@@ -217,7 +217,9 @@ function fromApi(data, lang) {
   }));
 
   const settings = data.settings;
+  const about = data.about ? aboutItem(data.about, lang) : null;
   return {
+    about,
     events: { upcoming, past },
     registerEvents: upcoming,
     banners: (data.banners || []).map((row) => bannerItem(row, lang)),
@@ -240,6 +242,20 @@ function fromApi(data, lang) {
       TikTok: settings.tiktok,
       Telegram: settings.telegram,
     },
+  };
+}
+
+/** The About page as saved in the admin. A blank value means "use the built-in wording". */
+function aboutItem(row, lang) {
+  const km = lang === 'km';
+  const pick = (key) => (km ? row[`${key}_kh`] : row[key]) || '';
+  return {
+    intro: pick('intro'),
+    photo: row.team_photo || '',
+    vision: pick('vision'),
+    mission: pick('mission'),
+    items: [1, 2, 3, 4].map((n) => ({ title: pick(`item${n}_title`), text: pick(`item${n}_text`) })),
+    milestones: (row.milestones || []).map((m) => ({ label: (km && m.label_kh) || m.label, text: (km && m.text_kh) || m.text })),
   };
 }
 
@@ -275,6 +291,7 @@ function builtIn(lang) {
     board: { years: [2026, 2025, 2024, 2023, 2022, 2021, 2020], latestYear: 2026, people, messages: {} },
     homeBoard: km ? homeBoardKm : homeBoardEn,
     sponsors: STATIC_SPONSORS,
+    about: null, // the About page keeps its built-in wording
     stats: null, // the home page keeps its designed wording
     contact: CONTACT,
     social: SOCIAL_LINKS,

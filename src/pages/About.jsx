@@ -1,11 +1,30 @@
 import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
+import { toLocalDigits } from '../utils/digits';
+import { useContent } from '../context/ContentContext';
 import en from '../i18n/en/about.json';
 import km from '../i18n/km/about.json';
 
 export default function About() {
   const { lang, to } = useSite();
   const t = lang === 'km' ? km : en;
+  const { about, stats } = useContent();
+  const saved = about || { items: [], milestones: [] };
+  const offers = [
+    [t.individualDevelopment, t.trainingInSpeakingLeadershipAnd],
+    [t.communityImpact, t.projectsThatAnswerRealNeeds],
+    [t.businessEntrepreneurship, t.networkingAndLearningForFounders],
+    [t.internationalCooperation, t.conferencesAndTwinningWithChapters],
+  ].map(([title, text], i) => [saved.items[i]?.title || title, saved.items[i]?.text || text]);
+  const journey = saved.milestones.length
+    ? saved.milestones.map((m) => [m.label, m.text])
+    : [[t.n2020, t.jciToulKorkIsFounded], [t.n2023, t.sunSihanithnovyServesAsLocal], [t.n2026, t.ruosSathServesAsLocal], [t.september2026, t.theChapterHoldsTheVision]];
+  const numbers = [
+    [stats ? toLocalDigits(stats.members, lang) : t.n80, t.members],
+    [stats ? toLocalDigits(stats.projects, lang) : t.n20, t.projects],
+    [stats ? toLocalDigits(stats.events, lang) : t.n50, t.eventsThisYear],
+    [stats ? toLocalDigits(stats.partners, lang) : t.n10, t.partners],
+  ];
 
   return (
     <>
@@ -19,9 +38,9 @@ export default function About() {
               {t.aboutUs}
             </h1>
             <p style={{ margin: "0", maxWidth: "720px", fontSize: "19px", lineHeight: "1.8", color: "var(--muted)" }}>
-              {t.jciToulKorkIsA}
+              {saved.intro || t.jciToulKorkIsA}
             </p>
-            <img src="/images/about-team.jpg" alt={t.jciToulKorkMembers} style={{ display: "block", width: "100%", height: "auto", marginTop: "14px", borderRadius: "20px" }} />
+            <img src={saved.photo || "/images/about-team.jpg"} alt={t.jciToulKorkMembers} style={{ display: "block", width: "100%", height: "auto", marginTop: "14px", borderRadius: "20px" }} />
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(340px,100%),1fr))", gap: "20px" }}>
             <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px", borderTop: "4px solid #0B5FD0" }}>
@@ -29,7 +48,7 @@ export default function About() {
                 {t.ourVision}
               </h2>
               <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "var(--muted)" }}>
-                {t.lastingSupportForYoungLeaders}
+                {saved.vision || t.lastingSupportForYoungLeaders}
               </p>
             </div>
             <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px", borderTop: "4px solid #FFC53D" }}>
@@ -37,7 +56,7 @@ export default function About() {
                 {t.ourMission}
               </h2>
               <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "var(--muted)" }}>
-                {t.toInspireYoungPeopleTo}
+                {saved.mission || t.toInspireYoungPeopleTo}
               </p>
             </div>
           </div>
@@ -46,38 +65,16 @@ export default function About() {
               {t.whatWeDo}
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(240px,100%),1fr))", gap: "20px" }}>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h3 style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "var(--text)" }}>
-                  {t.individualDevelopment}
-                </h3>
-                <p style={{ margin: "0", lineHeight: "1.7", color: "var(--muted)" }}>
-                  {t.trainingInSpeakingLeadershipAnd}
-                </p>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h3 style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "var(--text)" }}>
-                  {t.communityImpact}
-                </h3>
-                <p style={{ margin: "0", lineHeight: "1.7", color: "var(--muted)" }}>
-                  {t.projectsThatAnswerRealNeeds}
-                </p>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h3 style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "var(--text)" }}>
-                  {t.businessEntrepreneurship}
-                </h3>
-                <p style={{ margin: "0", lineHeight: "1.7", color: "var(--muted)" }}>
-                  {t.networkingAndLearningForFounders}
-                </p>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h3 style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "var(--text)" }}>
-                  {t.internationalCooperation}
-                </h3>
-                <p style={{ margin: "0", lineHeight: "1.7", color: "var(--muted)" }}>
-                  {t.conferencesAndTwinningWithChapters}
-                </p>
-              </div>
+              {offers.map(([title, text]) => (
+                <div key={title} style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <h3 style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "var(--text)" }}>
+                    {title}
+                  </h3>
+                  <p style={{ margin: "0", lineHeight: "1.7", color: "var(--muted)" }}>
+                    {text}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
           <section style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -85,38 +82,16 @@ export default function About() {
               {t.theChapterInNumbers}
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(200px,100%),1fr))", gap: "20px" }}>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", textAlign: "center" }}>
-                <div style={{ fontSize: "44px", lineHeight: "1.3", fontWeight: "800", color: "#0B5FD0" }}>
-                  {t.n80}
+              {numbers.map(([value, label]) => (
+                <div key={label} style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", textAlign: "center" }}>
+                  <div style={{ fontSize: "44px", lineHeight: "1.3", fontWeight: "800", color: "#0B5FD0" }}>
+                    {value}
+                  </div>
+                  <div style={{ lineHeight: "1.6", color: "var(--muted)" }}>
+                    {label}
+                  </div>
                 </div>
-                <div style={{ lineHeight: "1.6", color: "var(--muted)" }}>
-                  {t.members}
-                </div>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", textAlign: "center" }}>
-                <div style={{ fontSize: "44px", lineHeight: "1.3", fontWeight: "800", color: "#0B5FD0" }}>
-                  {t.n20}
-                </div>
-                <div style={{ lineHeight: "1.6", color: "var(--muted)" }}>
-                  {t.projects}
-                </div>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", textAlign: "center" }}>
-                <div style={{ fontSize: "44px", lineHeight: "1.3", fontWeight: "800", color: "#0B5FD0" }}>
-                  {t.n50}
-                </div>
-                <div style={{ lineHeight: "1.6", color: "var(--muted)" }}>
-                  {t.eventsThisYear}
-                </div>
-              </div>
-              <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", textAlign: "center" }}>
-                <div style={{ fontSize: "44px", lineHeight: "1.3", fontWeight: "800", color: "#0B5FD0" }}>
-                  {t.n10}
-                </div>
-                <div style={{ lineHeight: "1.6", color: "var(--muted)" }}>
-                  {t.partners}
-                </div>
-              </div>
+              ))}
             </div>
           </section>
           <section style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -124,38 +99,16 @@ export default function About() {
               {t.ourJourney}
             </h2>
             <ol style={{ listStyle: "none", margin: "0", padding: "0" }}>
-              <li style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", padding: "20px 0", borderTop: "1px solid var(--line)", lineHeight: "1.7" }}>
-                <div style={{ flex: "0 0 170px", fontWeight: "800", fontSize: "18px", color: "var(--text)" }}>
-                  {t.n2020}
-                </div>
-                <div style={{ flex: "1 1 300px", color: "var(--muted)" }}>
-                  {t.jciToulKorkIsFounded}
-                </div>
-              </li>
-              <li style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", padding: "20px 0", borderTop: "1px solid var(--line)", lineHeight: "1.7" }}>
-                <div style={{ flex: "0 0 170px", fontWeight: "800", fontSize: "18px", color: "var(--text)" }}>
-                  {t.n2023}
-                </div>
-                <div style={{ flex: "1 1 300px", color: "var(--muted)" }}>
-                  {t.sunSihanithnovyServesAsLocal}
-                </div>
-              </li>
-              <li style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", padding: "20px 0", borderTop: "1px solid var(--line)", lineHeight: "1.7" }}>
-                <div style={{ flex: "0 0 170px", fontWeight: "800", fontSize: "18px", color: "var(--text)" }}>
-                  {t.n2026}
-                </div>
-                <div style={{ flex: "1 1 300px", color: "var(--muted)" }}>
-                  {t.ruosSathServesAsLocal}
-                </div>
-              </li>
-              <li style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", padding: "20px 0", borderTop: "1px solid var(--line)", lineHeight: "1.7" }}>
-                <div style={{ flex: "0 0 170px", fontWeight: "800", fontSize: "18px", color: "var(--text)" }}>
-                  {t.september2026}
-                </div>
-                <div style={{ flex: "1 1 300px", color: "var(--muted)" }}>
-                  {t.theChapterHoldsTheVision}
-                </div>
-              </li>
+              {journey.map(([when, what]) => (
+                <li key={when + what} style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", padding: "20px 0", borderTop: "1px solid var(--line)", lineHeight: "1.7" }}>
+                  <div style={{ flex: "0 0 170px", fontWeight: "800", fontSize: "18px", color: "var(--text)" }}>
+                    {when}
+                  </div>
+                  <div style={{ flex: "1 1 300px", color: "var(--muted)" }}>
+                    {what}
+                  </div>
+                </li>
+              ))}
             </ol>
           </section>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", justifyContent: "center" }}>
