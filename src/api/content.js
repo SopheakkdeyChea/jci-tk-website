@@ -1,6 +1,6 @@
 // Single place where pages get their content.
 // With VITE_API_URL set, content comes from the Django API (what is saved in the admin).
-// Without it, or when the API cannot be reached, the built-in copy in src/data is shown.
+// Without it, or when the API cannot be reached and nothing was saved from an earlier visit, the built-in copy in src/data is shown.
 import eventsEn from '../data/en/events.json';
 import eventsKm from '../data/km/events.json';
 import projectsEn from '../data/en/projects.json';
@@ -17,25 +17,67 @@ import { CONTACT, SOCIAL_LINKS } from '../config';
 import { toLocalDigits } from '../utils/digits';
 
 const BASE = import.meta.env.VITE_API_URL;
-const TIMEOUT_MS = 6000;
+// Render's free plan can need up to a minute to wake up, so give it time instead of showing the built-in copy.
+const ATTEMPT_MS = 30000;
+const CACHE_KEY = 'jci-content-v1';
 
-/** Everything the admin has published, or null when the built-in copy should be used. */
-export async function loadContent() {
-  if (!BASE) return null;
+const valid = (data) => data && Array.isArray(data.events) && Array.isArray(data.board);
+
+/** What the last visit loaded (public content only), or null. */
+function readCache() {
+  try {
+    const data = JSON.parse(localStorage.getItem(CACHE_KEY));
+    return valid(data) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(data) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* private mode or full: skip */ }
+}
+
+async function fetchOnce() {
   const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => abort.abort(), ATTEMPT_MS);
   try {
     const response = await fetch(`${BASE.replace(/\/$/, '')}/api/public/content/`, { signal: abort.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (!Array.isArray(data.events) || !Array.isArray(data.board)) throw new Error('Unexpected response');
+    if (!valid(data)) throw new Error('Unexpected response');
     return data;
-  } catch (error) {
-    console.warn('Showing built-in content: the API could not be read.', error);
-    return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Two tries, so a server that is still waking up gets a second chance. Null when both fail. */
+async function fetchFresh() {
+  let failure;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const data = await fetchOnce();
+      writeCache(data);
+      return data;
+    } catch (error) {
+      failure = error;
+    }
+  }
+  console.warn('The API could not be read.', failure);
+  return null;
+}
+
+/**
+ * What the admin has published.
+ * `first` is what to show now: the copy from the last visit when there is one (the page opens at once even if the
+ * server is asleep), otherwise the API answer. `fresh` is the newer answer to swap in, when `first` came from the copy.
+ * A null answer means the built-in copy is used (no API address, or nothing could be read and nothing was saved).
+ */
+export function loadContent() {
+  if (!BASE) return { first: Promise.resolve(null), fresh: null };
+  const cached = readCache();
+  const fresh = fetchFresh();
+  return cached ? { first: Promise.resolve(cached), fresh } : { first: fresh, fresh: null };
 }
 
 /* ---------- wording the API does not send ---------- */

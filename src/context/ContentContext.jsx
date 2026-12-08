@@ -15,7 +15,9 @@ export function ContentProvider({ children }) {
   useEffect(() => {
     let current = true;
     request ??= loadContent();
-    request.then((result) => current && setData(result));
+    request.first.then((result) => current && setData(result));
+    // the copy from the last visit shows at once; the newer answer replaces it when the server has woken up
+    request.fresh?.then((result) => current && result && setData(result));
     return () => { current = false; };
   }, []);
 
