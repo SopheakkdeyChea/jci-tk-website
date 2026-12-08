@@ -26,5 +26,11 @@
   "thankYouForOfferingYour": "Thank you for offering your support.",
   "backToTheForm": "Back to the form",
   "sendError": "Sorry, we could not send this. Please try again.",
-  "previewNotice": "This is a design preview, so nothing was sent."
+  "previewNotice": "This is a design preview, so nothing was sent.",
+  "companyLogo": "Company logo *",
+  "logoHelp": "PNG, JPG or WebP, up to 5 MB. A clear logo on a plain or transparent background works best.",
+  "chooseAPicture": "Choose a picture",
+  "changePicture": "Change picture",
+  "logoTooBig": "This picture is larger than 5 MB.",
+  "logoWrongType": "Please choose a PNG, JPG or WebP picture."
 }

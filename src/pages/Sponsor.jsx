@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
@@ -5,6 +6,50 @@ import SponsorLogo from '../components/SponsorLogo';
 import { useFormSubmit } from '../hooks/useFormSubmit';
 import en from '../i18n/en/sponsor.json';
 import km from '../i18n/km/sponsor.json';
+
+const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+const LOGO_MAX_MB = 5;
+
+/** A file box for the logo, with a small preview. Checks type and size before anything is sent. */
+function LogoField({ t }) {
+  const [picture, setPicture] = useState(null); // { url, name }
+  const [problem, setProblem] = useState('');
+  useEffect(() => () => picture && URL.revokeObjectURL(picture.url), [picture]);
+
+  function choose(event) {
+    const input = event.target;
+    const file = input.files[0];
+    setProblem('');
+    if (!file) return setPicture(null);
+    const wrong = !LOGO_TYPES.includes(file.type) ? t.logoWrongType : file.size > LOGO_MAX_MB * 1024 * 1024 ? t.logoTooBig : '';
+    if (wrong) {
+      input.value = '';
+      setPicture(null);
+      return setProblem(wrong);
+    }
+    setPicture({ url: URL.createObjectURL(file), name: file.name });
+  }
+
+  return (
+    <label className="fld full" style={{ position: 'relative' }}>
+      {t.companyLogo}
+      <span style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', padding: 14, border: '1.5px dashed var(--line)', borderRadius: 12, background: 'var(--surface)', cursor: 'pointer' }}>
+        {picture ? (
+          <img src={picture.url} alt="" style={{ width: 96, height: 64, objectFit: 'contain', background: '#fff', borderRadius: 8, border: '1px solid var(--line)' }} />
+        ) : (
+          <span aria-hidden="true" style={{ width: 96, height: 64, display: 'grid', placeItems: 'center', borderRadius: 8, background: 'var(--bg, #F3F6FB)', color: 'var(--muted)', fontSize: 28 }}>+</span>
+        )}
+        <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+          <span style={{ fontWeight: 800, color: 'var(--text)' }}>{picture ? t.changePicture : t.chooseAPicture}</span>
+          <span style={{ fontSize: 13, color: 'var(--muted)', overflowWrap: 'anywhere' }}>{picture ? picture.name : t.logoHelp}</span>
+        </span>
+      </span>
+      <input type="file" name="logo" accept={LOGO_TYPES.join(',')} required onChange={choose}
+        style={{ position: 'absolute', left: 0, bottom: 0, width: 1, height: 1, opacity: 0 }} />
+      {problem && <span role="alert" style={{ color: '#B42318', fontSize: 14, fontWeight: 700 }}>{problem}</span>}
+    </label>
+  );
+}
 
 export default function Sponsor() {
   const { lang, to } = useSite();
@@ -121,6 +166,7 @@ export default function Sponsor() {
                           </option>
                         </select>
                       </label>
+                      <LogoField t={t} />
                       <label className="fld full">
                         {t.message}
                         <textarea rows={4} name="message" />
