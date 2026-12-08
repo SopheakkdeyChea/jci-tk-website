@@ -1,3 +1,5 @@
+import { trackClick } from '../utils/track';
+
 const BASE = import.meta.env.VITE_API_URL;
 
 // Assumed endpoint names: change them to match your Django REST Framework URLs.
@@ -19,5 +21,6 @@ export async function submitForm(kind, data) {
     body,
   });
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  trackClick(`form-${kind}`); // counts a sent form, nothing of what was typed
   return { preview: false };
 }

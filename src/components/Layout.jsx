@@ -5,6 +5,7 @@ import { ContentProvider } from '../context/ContentContext';
 import Header from './Header';
 import Footer from './Footer';
 import ToTop from './ToTop';
+import { trackVisit, trackPage, trackLinkClick, trackTimeOnSite } from '../utils/track';
 
 function Shell() {
   const { lang, dark } = useSite();
@@ -14,14 +15,13 @@ function Shell() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  // Counts one visit per browser session. The website's own server adds the country; nothing personal is sent.
+  // Anonymous statistics (see src/utils/track.js): the visit, each page viewed, clicks on key links, time on the site.
+  useEffect(() => { trackVisit(); }, []);
+  useEffect(() => { trackPage(pathname); }, [pathname]);
   useEffect(() => {
-    if (!import.meta.env.PROD) return;
-    try {
-      if (sessionStorage.getItem('jci-visit')) return;
-      sessionStorage.setItem('jci-visit', '1');
-      fetch('/visit', { method: 'POST', keepalive: true }).catch(() => {});
-    } catch { /* storage blocked: skip counting */ }
+    document.addEventListener('click', trackLinkClick);
+    const stopTiming = trackTimeOnSite();
+    return () => { document.removeEventListener('click', trackLinkClick); stopTiming(); };
   }, []);
 
   return (
