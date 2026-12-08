@@ -20,7 +20,7 @@ export default function News() {
   const news = items.map((x, i) => ({ ...x, open: () => setOpenId(i) })).slice((page - 1) * size, page * size);
   const pages = Array.from({ length: Math.ceil(items.length / size) }, (_, i) => {
     const on = i + 1 === page;
-    return { label: toLocalDigits(i + 1, lang), on: on ? 'page' : 'false', bg: on ? '#FFC53D' : 'var(--surface)', fg: on ? '#07142B' : 'var(--text)', pick: () => setPage(i + 1) };
+    return { label: toLocalDigits(i + 1, lang), on: on ? 'page' : 'false', bg: on ? '#FFC53D' : 'var(--surface)', fg: on ? '#07142B' : 'var(--text)', pick: () => { setPage(i + 1); window.scrollTo(0, 0); } };
   });
   const isList = openId < 0 || items.length === 0;
   const isDetail = !isList;
