@@ -32,5 +32,21 @@
   "thankYouForYourInterest": "Thank you for your interest.",
   "backToTheForm": "Back to the form",
   "sendError": "Sorry, we could not send this. Please try again.",
-  "previewNotice": "This is a design preview, so nothing was sent."
+  "previewNotice": "This is a design preview, so nothing was sent.",
+  "youAre": "You are *",
+  "choose": "Choose…",
+  "typeStudent": "Student",
+  "typeCompanyStaff": "Company staff",
+  "typeGovernmentOfficer": "Government officer",
+  "typeBusinessOwner": "Business owner",
+  "typeFreelancer": "Freelancer",
+  "typeOther": "Other",
+  "schoolOrUniversity": "School or university *",
+  "company": "Company *",
+  "ministryOrOffice": "Ministry or office",
+  "businessName": "Business name",
+  "occupationOrOrganisation": "Occupation or organisation",
+  "yearlyFee": "Yearly fee",
+  "studentDiscount": "{n}% student discount",
+  "studentsPay": "Students pay {fee}"
 }

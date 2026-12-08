@@ -32,5 +32,21 @@
   "thankYouForYourInterest": "អរគុណសម្រាប់ការចាប់អារម្មណ៍។",
   "backToTheForm": "ត្រឡប់ទៅទម្រង់",
   "sendError": "សូមអភ័យទោស មិនអាចផ្ញើបានទេ។ សូមព្យាយាមម្ដងទៀត។",
-  "previewNotice": "នេះជាគំរូរចនាប៉ុណ្ណោះ មិនមានអ្វីត្រូវបានផ្ញើទេ។"
+  "previewNotice": "នេះជាគំរូរចនាប៉ុណ្ណោះ មិនមានអ្វីត្រូវបានផ្ញើទេ។",
+  "youAre": "អ្នកគឺជា *",
+  "choose": "ជ្រើសរើស…",
+  "typeStudent": "និស្សិត",
+  "typeCompanyStaff": "បុគ្គលិកក្រុមហ៊ុន",
+  "typeGovernmentOfficer": "មន្ត្រីរដ្ឋាភិបាល",
+  "typeBusinessOwner": "ម្ចាស់អាជីវកម្ម",
+  "typeFreelancer": "អ្នកធ្វើការឯករាជ្យ",
+  "typeOther": "ផ្សេងៗ",
+  "schoolOrUniversity": "សាលា ឬសាកលវិទ្យាល័យ *",
+  "company": "ក្រុមហ៊ុន *",
+  "ministryOrOffice": "ក្រសួង ឬស្ថាប័ន",
+  "businessName": "ឈ្មោះអាជីវកម្ម",
+  "occupationOrOrganisation": "មុខរបរ ឬស្ថាប័ន",
+  "yearlyFee": "ថ្លៃសមាជិកប្រចាំឆ្នាំ",
+  "studentDiscount": "បញ្ចុះតម្លៃ {n}% សម្រាប់និស្សិត",
+  "studentsPay": "និស្សិតបង់ {fee}"
 }

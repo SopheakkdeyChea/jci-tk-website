@@ -220,6 +220,7 @@ function fromApi(data, lang) {
   const about = data.about ? aboutItem(data.about, lang) : null;
   return {
     about,
+    membership: settings.membership || null, // yearly fee and student fee for the join form
     visitors: data.visitors || null, // flags for the footer; null while switched off in the admin
     events: { upcoming, past },
     registerEvents: upcoming,
