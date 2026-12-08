@@ -73,7 +73,7 @@ export default function Events() {
           <div className="evgrid">
             {events.map((ev, i) => (
               <Fragment key={i}>
-                <article className="lift" style={{ display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "16px", overflow: "hidden" }}>
+                <article className={past && ev.id ? "lift clickable" : "lift"} style={{ position: "relative", display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "16px", overflow: "hidden" }}>
                   <div style={{ position: "relative", height: "200px", background: "var(--ph)", color: "var(--ph-text)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>
                     {ev.image ? <img loading="lazy" decoding="async" src={ev.image} srcSet={srcSet(ev.image)} sizes="(min-width: 780px) 370px, 100vw" alt={ev.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain" }} /> : t.eventPhoto}
                     <div style={{ position: "absolute", left: "14px", top: "14px", width: "64px", padding: "8px 0", borderRadius: "12px", background: "#FFFFFF", color: "#07142B", display: "flex", flexDirection: "column", alignItems: "center", fontWeight: "800", lineHeight: "1.4" }}>
@@ -99,7 +99,7 @@ export default function Events() {
                       )}
                     </div>
                     <h2 style={{ margin: "0", fontSize: "20px", lineHeight: "1.5", color: "var(--text)" }}>
-                      {ev.title}
+                      {past && ev.id ? <Link className="stretch" to={to(`/events/${ev.id}`)} style={{ color: "inherit" }}>{ev.title}</Link> : ev.title}
                     </h2>
                     <div style={{ fontSize: "15px", lineHeight: "1.7", color: "var(--muted)" }}>
                       {ev.meta}
@@ -134,22 +134,6 @@ export default function Events() {
                           <Link to={ev.id ? `${to("/register")}?event=${ev.id}` : to("/register")} style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", background: "#FFC53D", color: "#07142B", fontWeight: "800", fontSize: "15px" }}>
                             {t.register}
                           </Link>
-                        </>
-                      )}
-                      {past && (
-                        <>
-                          {ev.hasUrl && (
-                            <>
-                              <a href={ev.url} target="_blank" rel="noopener" style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--text)", fontWeight: "700", fontSize: "15px" }}>
-                                {t.readTheNews}
-                              </a>
-                            </>
-                          )}
-                          {ev.id && (
-                            <Link to={to(`/events/${ev.id}`)} style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--text)", fontWeight: "700", fontSize: "15px", marginLeft: ev.hasUrl ? "10px" : "0" }}>
-                              {ev.photos.length > 0 ? `${t.detailsAndPhotos} (${ev.photos.length})` : t.details}
-                            </Link>
-                          )}
                         </>
                       )}
                     </div>
