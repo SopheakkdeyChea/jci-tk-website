@@ -222,9 +222,15 @@ img[loading="lazy"]{background:#E6ECFA}
 .storycard{margin:0;padding:24px;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
 .storyphoto{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ph);color:var(--ph-text);display:flex;align-items:center;justify-content:center;overflow:hidden}
 
-.marquee{overflow:hidden;margin:0 -24px;padding:4px 24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.marquee-track{display:flex;gap:20px;width:max-content;animation:marquee var(--marquee-time,40s) linear infinite}
-.marquee .storycard{width:min(340px,80vw);flex:none}
-.marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.marquee:focus .marquee-track,.marquee:active .marquee-track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(calc(-50% - 10px))}}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none}.marquee .storycard[aria-hidden]{display:none}}
+.slider-view{overflow:hidden;padding:4px 0}
+.slider-track{display:flex;transition:transform .6s ease}
+.slider-page{flex:none;width:100%;box-sizing:border-box;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.slider-page.per-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slider-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.slider-arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.slider-arrow:hover{border-color:#0B5FD0}
+.slider-dots{display:flex;gap:2px}
+.slider-dots button{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slider-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+.slider-dots button.on::before{width:22px;border-radius:5px;background:#FFC53D}
+@media (prefers-reduced-motion:reduce){.slider-track{transition:none}}
