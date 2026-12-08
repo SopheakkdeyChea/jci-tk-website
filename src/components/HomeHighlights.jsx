@@ -85,10 +85,10 @@ export function LatestNews() {
     <Block id="news" title={t.news} link={to('/news')} linkText={t.allNews} listStyle={grid}>
       {useContent().news.slice(0, 3).map((n, i) => (
         <Link key={n.id ?? n.title} to={`${to('/news')}?open=${i}`} className="cardlink" aria-label={n.title}>
-        <article>
-          <img loading="lazy" decoding="async" src={n.img} alt="" style={{ display: 'block', width: '100%', height: 210, objectFit: 'cover', borderRadius: 24 }} />
-          <div style={{ marginTop: 14, fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>{n.date}</div>
-          <h3 style={{ margin: '4px 0 0', fontSize: 18, lineHeight: 1.6, color: 'var(--text)' }}>{n.title}</h3>
+        <article style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 28, padding: '12px 12px 24px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <img loading="lazy" decoding="async" src={n.img} alt="" style={{ display: 'block', width: '100%', height: 210, objectFit: 'cover', borderRadius: 20 }} />
+          <div style={{ padding: '8px 12px 0', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>{n.date}</div>
+          <h3 style={{ margin: 0, padding: '0 12px', fontSize: 18, lineHeight: 1.6, color: 'var(--text)' }}>{n.title}</h3>
         </article>
         </Link>
       ))}
