@@ -9,6 +9,8 @@ export function usePagedFilter(all, size, lang) {
   const matches = all.filter((x) => category === 'all' || x.cat === category);
   const count = Math.max(1, Math.ceil(matches.length / size));
   const page = Math.min(wanted, count);
+  // another page can be shorter, which would leave the browser at the footer: start at the top of the page
+  const show = (n) => { setPage(n); window.scrollTo(0, 0); };
 
   return {
     category,
@@ -19,12 +21,12 @@ export function usePagedFilter(all, size, lang) {
     pages: Array.from({ length: count }, (_, i) => ({
       label: toLocalDigits(i + 1, lang),
       current: i + 1 === page ? 'page' : 'false',
-      go: () => setPage(i + 1),
+      go: () => show(i + 1),
     })),
     paged: count > 1,
     atFirst: page === 1,
     atLast: page === count,
-    goPrev: () => setPage(page - 1),
-    goNext: () => setPage(page + 1),
+    goPrev: () => show(page - 1),
+    goNext: () => show(page + 1),
   };
 }
