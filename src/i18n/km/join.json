@@ -48,6 +48,5 @@
   "occupationOrOrganisation": "មុខរបរ ឬស្ថាប័ន",
   "yearlyFee": "ថ្លៃសមាជិកប្រចាំឆ្នាំ",
   "studentDiscount": "បញ្ចុះតម្លៃ {n}% សម្រាប់និស្សិត",
-  "studentsPay": "និស្សិតបង់ {fee}",
-  "whatOurMembersSay": "អ្វីដែលសមាជិករបស់យើងនិយាយ"
+  "studentsPay": "និស្សិតបង់ {fee}"
 }

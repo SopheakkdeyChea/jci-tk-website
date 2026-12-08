@@ -7,6 +7,7 @@ import SponsorLogo from '../components/SponsorLogo';
 import BannerSlideshow from '../components/BannerSlideshow';
 import { toLocalDigits } from '../utils/digits';
 import Loader from '../components/Loader';
+import MemberStories from '../components/MemberStories';
 import { UpcomingEvents, FeaturedProjects, LatestNews } from '../components/HomeHighlights';
 import en from '../i18n/en/home.json';
 import km from '../i18n/km/home.json';
@@ -264,6 +265,7 @@ export default function Home() {
         </section>
       )}
       <LatestNews />
+      <MemberStories title={t.whatOurMembersSay} />
       <section style={{ padding: "24px" }}>
         <div style={{ maxWidth: "1160px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "24px" }}>
           <h2 className="lv4">

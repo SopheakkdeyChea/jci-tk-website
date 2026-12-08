@@ -11,8 +11,9 @@ export default function MemberStories({ title }) {
   const { stories } = useContent();
   if (!stories.length) return null;
   return (
-    <section aria-label={title}>
-      <h2 style={{ margin: '0 0 20px', fontSize: 28, lineHeight: 1.5, color: 'var(--text)' }}>{title}</h2>
+    <section aria-label={title} style={{ padding: '32px 24px' }}>
+      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+      <h2 className="section-title" style={{ marginBottom: 24 }}>{title}</h2>
       <div className="qgrid">
         {stories.map((s) => (
           <figure key={s.id} className="storycard">
@@ -29,6 +30,7 @@ export default function MemberStories({ title }) {
             </figcaption>
           </figure>
         ))}
+      </div>
       </div>
     </section>
   );
