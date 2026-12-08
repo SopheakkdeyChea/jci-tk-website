@@ -23,5 +23,6 @@ export async function submitForm(kind, data) {
   });
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);
   trackClick(`form-${kind}`); // counts a sent form, nothing of what was typed
-  return { preview: false };
+  const answer = await response.json().catch(() => ({}));
+  return { preview: false, reference: typeof answer.reference === 'string' ? answer.reference : '' };
 }

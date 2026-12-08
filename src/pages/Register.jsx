@@ -5,6 +5,7 @@ import { useContent } from '../context/ContentContext';
 import { buildContent } from '../api/content';
 import { srcSet } from '../utils/images';
 import { mapLink } from '../utils/calendar';
+import Ticket from '../components/Ticket';
 import { useFormSubmit } from '../hooks/useFormSubmit';
 import en from '../i18n/en/register.json';
 import km from '../i18n/km/register.json';
@@ -22,7 +23,7 @@ export default function Register() {
   const [pick, setPick] = useState(() => Math.max(0, events.findIndex((ev) => String(ev.id) === params.get('event'))));
   const cur = events[pick];
   const choose = (e) => setPick(Number(e.target.value));
-  const { editing, sent, preview, error, sending, send, reset } = useFormSubmit('register');
+  const { editing, sent, preview, error, sending, send, reset, reference, submitted } = useFormSubmit('register');
   const notice = preview ? t.previewNotice : '';
   const extra = TEXT[lang];
 
@@ -152,13 +153,14 @@ export default function Register() {
               )}
               {sent && (
                 <>
-                  <div role="status" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "14px", textAlign: "center", padding: "48px 0" }}>
+                  <div role="status" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "14px", textAlign: "center", padding: "32px 0" }}>
                     <div style={{ fontSize: "24px", lineHeight: "1.6", fontWeight: "800", color: "var(--text)" }}>
-                      {t.thankYouForYourInterest}
+                      {t.registeredTitle}
                     </div>
                     <div style={{ color: "var(--muted)", lineHeight: "1.7" }}>
-                      {notice}
+                      {preview ? notice : t.ticketHelp}
                     </div>
+                    <Ticket t={t} event={cur} name={submitted?.full_name || ""} reference={reference} />
                     <button type="button" onClick={reset} style={{ minHeight: "44px", padding: "0 20px", borderRadius: "12px", border: "1.5px solid #1457E6", background: "var(--surface)", color: "var(--text)", font: "inherit", fontWeight: "700", cursor: "pointer" }}>
                       {t.backToTheForm}
                     </button>

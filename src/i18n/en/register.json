@@ -20,5 +20,19 @@
   "thankYouForYourInterest": "Thank you for your interest.",
   "backToTheForm": "Back to the form",
   "sendError": "Sorry, we could not send this. Please try again.",
-  "previewNotice": "This is a design preview, so nothing was sent or reserved."
+  "previewNotice": "This is a design preview, so nothing was sent or reserved.",
+  "registeredTitle": "You are registered",
+  "ticketHelp": "Save this ticket and show it at the entrance.",
+  "saveTicket": "Save ticket image",
+  "ticketSaved": "Ticket saved",
+  "pressHold": "On a phone you can also press and hold the picture to save it.",
+  "ticketEvent": "Event ticket",
+  "ticketWhen": "When",
+  "ticketWhere": "Where",
+  "ticketName": "Name",
+  "ticketReference": "Reference",
+  "ticketShow": "Show this ticket at the entrance",
+  "ticketAlt": "Your event ticket",
+  "makingTicket": "Making your ticket…",
+  "ticketFailed": "We could not make the picture. Please take a screenshot of this page instead."
 }

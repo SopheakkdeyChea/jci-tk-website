@@ -149,6 +149,7 @@ function eventItem(row, lang) {
     m: lang === 'km' ? MONTHS.km[m - 1] : MONTHS.en[m - 1].slice(0, 3).toUpperCase(),
     title: text(row, 'title', lang),
     meta: [when.join(lang === 'km' ? ' ' : ', '), venue].filter(Boolean).join(' · '),
+    when: when.join(lang === 'km' ? ' ' : ', '),
     date: row.date,
     time: row.time || '',
     venue,
