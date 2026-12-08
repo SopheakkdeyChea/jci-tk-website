@@ -4,7 +4,7 @@ import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { usePagedFilter } from '../hooks/usePagedFilter';
 import { useState } from 'react';
-import { downloadIcs, mapLink } from '../utils/calendar';
+import { mapLink } from '../utils/calendar';
 import { srcSet } from '../utils/images';
 import en from '../i18n/en/events.json';
 import km from '../i18n/km/events.json';
@@ -113,7 +113,6 @@ export default function Events() {
                         )}
                         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 18px" }}>
                           {ev.id && <Link className="textlink" to={to(`/events/${ev.id}`)}>{t.details}</Link>}
-                          <button type="button" className="textlink" onClick={() => downloadIcs(ev)}>{t.addToCalendar}</button>
                           {mapLink(ev.mapUrl, ev.venue) && (
                             <a className="textlink" href={mapLink(ev.mapUrl, ev.venue)} target="_blank" rel="noopener noreferrer">{t.map}</a>
                           )}
