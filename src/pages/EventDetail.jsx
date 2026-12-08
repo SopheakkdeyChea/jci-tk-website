@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Lightbox from '../components/Lightbox';
+import { srcSet } from '../utils/images';
 import { useContent } from '../context/ContentContext';
 import { useSite } from '../context/SiteContext';
 import en from '../i18n/en/events.json';
@@ -22,7 +23,11 @@ export default function EventDetail() {
   return (
     <main style={{ padding: '28px 24px 32px' }}>
       <div style={{ maxWidth: 820, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Link to={to('/events')} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 700 }}>{t.allEvents}</Link>
+        <Link to={to('/events')} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 700, gap: 8 }}><span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>←</span>{t.allEvents}</Link>
+        {ev.image && (
+          <img src={ev.image} srcSet={srcSet(ev.image)} sizes="(min-width: 860px) 820px, 100vw" alt={ev.title} fetchPriority="high" decoding="async"
+            style={{ display: 'block', width: '100%', maxHeight: 520, objectFit: 'contain', borderRadius: 16, background: 'var(--ph)' }} />
+        )}
         <h1 className="lv6" style={{ margin: 0 }}>{ev.title}</h1>
         <div style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--muted)' }}>{ev.meta}</div>
         {ev.about && (
