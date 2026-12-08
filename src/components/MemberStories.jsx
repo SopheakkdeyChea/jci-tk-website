@@ -106,7 +106,7 @@ export default function MemberStories({ title }) {
   const { lang } = useSite();
   if (!stories.length) return null;
   return (
-    <section className="plain" aria-label={title} style={{ padding: '32px 24px' }}>
+    <section aria-label={title} style={{ padding: '32px 24px' }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <h2 className="section-title" style={{ marginBottom: 24 }}>{title}</h2>
         {stories.length > 3 ? <Slider stories={stories} title={title} lang={lang} /> : <div className="qgrid">{stories.map((s) => <Card key={s.id} s={s} />)}</div>}
