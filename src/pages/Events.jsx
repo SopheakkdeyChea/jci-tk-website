@@ -4,6 +4,8 @@ import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { usePagedFilter } from '../hooks/usePagedFilter';
 import { useState } from 'react';
+import Lightbox from '../components/Lightbox';
+import { downloadIcs, mapLink } from '../utils/calendar';
 import en from '../i18n/en/events.json';
 import km from '../i18n/km/events.json';
 
@@ -12,6 +14,7 @@ export default function Events() {
   const t = lang === 'km' ? km : en;
   const all = useContent().events;
   const [tab, setTab] = useState('upcoming');
+  const [album, setAlbum] = useState(null); // { event, index }
   const list = usePagedFilter(all[tab], 6, lang);
   const { items: events, empty, pages, paged, atFirst, atLast, goPrev, goNext } = list;
   const upcoming = tab === 'upcoming';
@@ -102,8 +105,26 @@ export default function Events() {
                     <div style={{ fontSize: "15px", lineHeight: "1.7", color: "var(--muted)" }}>
                       {ev.meta}
                     </div>
+                    {upcoming && (
+                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px", fontSize: "14px", fontWeight: "700" }}>
+                        {ev.full ? (
+                          <span style={{ color: "#B42318" }}>{t.full}</span>
+                        ) : ev.spotsLeft !== null && (
+                          <span style={{ color: ev.spotsLeft <= 5 ? "#B54708" : "var(--muted)" }}>{ev.spotsLeft} {ev.spotsLeft === 1 ? t.spotLeft : t.spotsLeft}</span>
+                        )}
+                        <button type="button" className="textlink" onClick={() => downloadIcs(ev)}>{t.addToCalendar}</button>
+                        {mapLink(ev.mapUrl, ev.venue) && (
+                          <a className="textlink" href={mapLink(ev.mapUrl, ev.venue)} target="_blank" rel="noopener noreferrer">{t.map}</a>
+                        )}
+                      </div>
+                    )}
                     <div style={{ marginTop: "auto", paddingTop: "8px", display: "flex" }}>
-                      {upcoming && (
+                      {upcoming && ev.full && (
+                        <div style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--muted)", fontWeight: "700", fontSize: "15px" }}>
+                          {t.full}
+                        </div>
+                      )}
+                      {upcoming && !ev.full && (
                         <>
                           <Link to={ev.id ? `${to("/register")}?event=${ev.id}` : to("/register")} style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", background: "#FFC53D", color: "#07142B", fontWeight: "800", fontSize: "15px" }}>
                             {t.register}
@@ -119,12 +140,10 @@ export default function Events() {
                               </a>
                             </>
                           )}
-                          {ev.noUrl && (
-                            <>
-                              <button type="button" style={{ flex: "1", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", background: "transparent", color: "var(--text)", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}>
-                                {t.viewPhotos}
-                              </button>
-                            </>
+                          {ev.photos.length > 0 && (
+                            <button type="button" onClick={() => setAlbum({ event: ev, index: 0 })} style={{ flex: "1", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", background: "transparent", color: "var(--text)", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer", marginLeft: ev.hasUrl ? "10px" : "0" }}>
+                              {t.viewPhotos} ({ev.photos.length})
+                            </button>
                           )}
                         </>
                       )}
@@ -159,6 +178,11 @@ export default function Events() {
                 </button>
               </nav>
             </>
+          )}
+          {album && (
+            <Lightbox photos={album.event.photos} index={album.index} title={album.event.title}
+              labels={{ close: t.close, previous: t.previousPhoto, next: t.nextPhoto }}
+              onIndex={(index) => setAlbum({ ...album, index })} onClose={() => setAlbum(null)} />
           )}
           <p style={{ margin: "0", fontSize: "14px", color: "var(--muted)" }}>
             {t.eventsMarkedSampleAreDummy}

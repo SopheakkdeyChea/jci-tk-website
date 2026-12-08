@@ -22,5 +22,13 @@
   "next": "Next →",
   "eventsMarkedSampleAreDummy": "Events marked “Sample” are dummy data. The others are taken from published news reports.",
   "noUpcoming": "No upcoming events announced yet.",
-  "noneInCategory": "No events in this category yet."
+  "noneInCategory": "No events in this category yet.",
+  "full": "Full",
+  "spotLeft": "spot left",
+  "spotsLeft": "spots left",
+  "addToCalendar": "Add to calendar",
+  "map": "Map",
+  "close": "Close",
+  "previousPhoto": "Previous photo",
+  "nextPhoto": "Next photo"
 }
