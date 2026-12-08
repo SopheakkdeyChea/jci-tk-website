@@ -1,3 +1,4 @@
+import YouTubeVideo from '../components/YouTubeVideo';
 import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { toLocalDigits } from '../utils/digits';
@@ -41,6 +42,7 @@ export default function About() {
               {saved.intro || t.jciToulKorkIsA}
             </p>
             <img src={saved.photo || "/images/about-team.jpg"} alt={t.jciToulKorkMembers} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", marginTop: "14px", borderRadius: "20px" }} />
+            {saved.video && <div style={{ marginTop: "14px" }}><YouTubeVideo url={saved.video} title={t.aboutUs} /></div>}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(340px,100%),1fr))", gap: "20px" }}>
             <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px", borderTop: "4px solid #0B5FD0" }}>

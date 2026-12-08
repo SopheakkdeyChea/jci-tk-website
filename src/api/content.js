@@ -154,6 +154,7 @@ function eventItem(row, lang) {
     venue,
     about: text(row, 'description', lang),
     mapUrl: row.map_url || '',
+    video: row.video_url || '',
     spotsLeft: typeof row.spots_left === 'number' ? row.spots_left : null,
     photos: Array.isArray(row.photos) ? row.photos : [],
     image: row.image || '',
@@ -186,6 +187,7 @@ function projectItem(row, lang) {
     status: (lang === 'km' && PROJECT_STATUS_KM[status]) || status,
     date: text(row, 'year', lang) || '—',
     place: text(row, 'place', lang) || '—',
+    video: row.video_url || '',
     url: row.link,
     hasUrl: Boolean(row.link),
     sample: row.sample,
@@ -204,6 +206,7 @@ function newsItem(row, lang) {
     excerpt: text(row, 'excerpt', lang),
     paragraphs: text(row, 'body', lang).split(/\r?\n\s*\r?\n/).filter((p) => p.trim()),
     src: text(row, 'source', lang),
+    video: row.video_url || '',
     url: row.link,
   };
 }
@@ -306,6 +309,7 @@ function aboutItem(row, lang) {
   return {
     intro: pick('intro'),
     photo: row.team_photo || '',
+    video: row.video_url || '',
     vision: pick('vision'),
     mission: pick('mission'),
     items: [1, 2, 3, 4].map((n) => ({ title: pick(`item${n}_title`), text: pick(`item${n}_text`) })),

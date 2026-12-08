@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import YouTubeVideo from '../components/YouTubeVideo';
 import Lightbox from '../components/Lightbox';
 import { srcSet } from '../utils/images';
 import { useContent } from '../context/ContentContext';
@@ -33,6 +34,7 @@ export default function EventDetail() {
         {ev.about && (
           <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.9, color: 'var(--text)', whiteSpace: 'pre-line' }}>{ev.about}</p>
         )}
+        {ev.video && <YouTubeVideo url={ev.video} title={ev.title} />}
         {ev.hasUrl && (
           <a href={ev.url} target="_blank" rel="noopener noreferrer" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '0 22px', borderRadius: 12, border: '1.5px solid var(--line)', color: 'var(--text)', fontWeight: 700, fontSize: 15 }}>{t.readTheNews}</a>
         )}

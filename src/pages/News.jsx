@@ -1,3 +1,4 @@
+import YouTubeVideo from '../components/YouTubeVideo';
 import { Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
@@ -107,6 +108,7 @@ export default function News() {
                   {paragraph}
                 </p>
               ))}
+              {cur.video && <YouTubeVideo url={cur.video} title={cur.title} />}
               {cur.url && (
                 <a href={cur.url} target="_blank" rel="noopener" style={{ fontWeight: "700", minHeight: "44px", display: "inline-flex", alignItems: "center" }}>
                   {t.readTheOriginalReport}{" "}{cur.src}{" ↗"}

@@ -1,3 +1,4 @@
+import YouTubeVideo from '../components/YouTubeVideo';
 import { Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
@@ -160,6 +161,7 @@ export default function Projects() {
                     <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "var(--muted)" }}>
                       {cur.body}
                     </p>
+                    {cur.video && <YouTubeVideo url={cur.video} title={cur.title} />}
                     {cur.sample && (
                       <>
                         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
