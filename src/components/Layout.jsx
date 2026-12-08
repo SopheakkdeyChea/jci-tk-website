@@ -15,6 +15,11 @@ function Shell() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // the colour of the phone's top bar follows the header, light or dark
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0F1A30' : '#FFFFFF');
+  }, [dark]);
+
   // Anonymous statistics (see src/utils/track.js): the visit, each page viewed, clicks on key links, time on the site.
   useEffect(() => { trackVisit(); }, []);
   useEffect(() => { trackPage(pathname); }, [pathname]);
