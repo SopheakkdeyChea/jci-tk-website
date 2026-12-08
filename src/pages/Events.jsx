@@ -4,8 +4,6 @@ import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { usePagedFilter } from '../hooks/usePagedFilter';
 import { useState } from 'react';
-import EventDetails from '../components/EventDetails';
-import Lightbox from '../components/Lightbox';
 import { downloadIcs, mapLink } from '../utils/calendar';
 import { srcSet } from '../utils/images';
 import en from '../i18n/en/events.json';
@@ -16,8 +14,6 @@ export default function Events() {
   const t = lang === 'km' ? km : en;
   const all = useContent().events;
   const [tab, setTab] = useState('upcoming');
-  const [album, setAlbum] = useState(null); // { event, index }: the photo viewer
-  const [open, setOpen] = useState(null); // the event whose details are open
   const list = usePagedFilter(all[tab], 6, lang);
   const { items: events, empty, pages, paged, atFirst, atLast, goPrev, goNext } = list;
   const upcoming = tab === 'upcoming';
@@ -119,7 +115,7 @@ export default function Events() {
                           <div style={{ fontSize: "14px", fontWeight: "700", color: ev.spotsLeft <= 5 ? "#B54708" : "var(--muted)" }}>{ev.spotsLeft} {ev.spotsLeft === 1 ? t.spotLeft : t.spotsLeft}</div>
                         )}
                         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 18px" }}>
-                          <button type="button" className="textlink" onClick={() => setOpen(ev)}>{t.details}</button>
+                          {ev.id && <Link className="textlink" to={to(`/events/${ev.id}`)}>{t.details}</Link>}
                           <button type="button" className="textlink" onClick={() => downloadIcs(ev)}>{t.addToCalendar}</button>
                           {mapLink(ev.mapUrl, ev.venue) && (
                             <a className="textlink" href={mapLink(ev.mapUrl, ev.venue)} target="_blank" rel="noopener noreferrer">{t.map}</a>
@@ -149,9 +145,11 @@ export default function Events() {
                               </a>
                             </>
                           )}
-                          <button type="button" onClick={() => setOpen(ev)} style={{ flex: "1", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", background: "transparent", color: "var(--text)", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer", marginLeft: ev.hasUrl ? "10px" : "0" }}>
-                            {ev.photos.length > 0 ? `${t.detailsAndPhotos} (${ev.photos.length})` : t.details}
-                          </button>
+                          {ev.id && (
+                            <Link to={to(`/events/${ev.id}`)} style={{ flex: "1", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--text)", fontWeight: "700", fontSize: "15px", marginLeft: ev.hasUrl ? "10px" : "0" }}>
+                              {ev.photos.length > 0 ? `${t.detailsAndPhotos} (${ev.photos.length})` : t.details}
+                            </Link>
+                          )}
                         </>
                       )}
                     </div>
@@ -185,15 +183,6 @@ export default function Events() {
                 </button>
               </nav>
             </>
-          )}
-          {open && !album && (
-            <EventDetails event={open} upcoming={upcoming} t={t} registerTo={open.id ? `${to("/register")}?event=${open.id}` : to("/register")}
-              onPhoto={(index) => setAlbum({ event: open, index })} onClose={() => setOpen(null)} />
-          )}
-          {album && (
-            <Lightbox photos={album.event.photos} index={album.index} title={album.event.title}
-              labels={{ close: t.close, previous: t.previousPhoto, next: t.nextPhoto }}
-              onIndex={(index) => setAlbum({ ...album, index })} onClose={() => setAlbum(null)} />
           )}
           <p style={{ margin: "0", fontSize: "14px", color: "var(--muted)" }}>
             {t.eventsMarkedSampleAreDummy}

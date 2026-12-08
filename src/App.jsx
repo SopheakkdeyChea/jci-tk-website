@@ -10,9 +10,10 @@ import Join from './pages/Join';
 import Sponsor from './pages/Sponsor';
 import Register from './pages/Register';
 import Privacy from './pages/Privacy';
+import EventDetail from './pages/EventDetail';
 
 const pages = [
-  ['', Home], ['about', About], ['events', Events], ['projects', Projects], ['board', Board],
+  ['', Home], ['about', About], ['events', Events], ['events/:id', EventDetail], ['projects', Projects], ['board', Board],
   ['news', News], ['join', Join], ['sponsor', Sponsor], ['register', Register], ['privacy', Privacy],
 ];
 
