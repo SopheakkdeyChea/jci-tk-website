@@ -17,7 +17,7 @@ export default function News() {
   const [params, setParams] = useSearchParams();
   const [openId, setOpenId] = useState(() => { const n = Number(params.get('open')); return Number.isInteger(n) && n >= 0 && n < items.length && params.get('open') !== null ? n : -1; });
   useScrollTopOnOpen(openId);
-  const size = 3;
+  const size = 6;
   const news = items.map((x, i) => ({ ...x, open: () => setOpenId(i) })).slice((page - 1) * size, page * size);
   const pages = Array.from({ length: Math.ceil(items.length / size) }, (_, i) => {
     const on = i + 1 === page;
