@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { toLocalDigits } from '../utils/digits';
@@ -44,7 +45,7 @@ function Visitors({ visitors, lang, t }) {
 }
 
 export default function Footer() {
-  const { lang } = useSite();
+  const { lang, to } = useSite();
   const t = TEXT[lang];
   const { contact, visitors } = useContent();
 
@@ -72,7 +73,7 @@ export default function Footer() {
             </div>
             <div style={column}>
               <div style={heading}>{t.info}</div>
-              {t.links.map((link) => <div key={link}>{link}</div>)}
+              {t.links.map((link, i) => (i === t.links.length - 1 ? <div key={link}><Link to={to('/privacy')} style={plain}>{link}</Link></div> : <div key={link}>{link}</div>))}
             </div>
           </div>
           {visitors && visitors.count > 0 && <Visitors visitors={visitors} lang={lang} t={t} />}

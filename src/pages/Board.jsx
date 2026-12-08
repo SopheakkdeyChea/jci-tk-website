@@ -127,7 +127,7 @@ export default function Board() {
                 <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
                   {showPresident && (
                     <div className="lead" style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "20px" }}>
-                      <img src={president.photo} alt={president.name} style={{ display: "block", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", borderRadius: "14px" }} />
+                      <img src={president.photo} alt={president.name} width="300" height="400" loading="lazy" decoding="async" style={{ display: "block", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", borderRadius: "14px" }} />
                       <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "14px" }}>
                         <div style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: "8px", background: "#FFC53D", color: "#07142B", fontWeight: "800", fontSize: "14px" }}>
                           {t.presidentSMessage}
@@ -209,7 +209,7 @@ export default function Board() {
                 {t.allBoardMembers}
               </button>
               <article style={{ display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "flex-start", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "24px" }}>
-                <img src={cur.photo} alt={cur.name} style={{ display: "block", margin: "0 auto", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top", borderRadius: "14px" }} />
+                <img src={cur.photo} alt={cur.name} width="300" height="400" loading="lazy" decoding="async" style={{ display: "block", margin: "0 auto", width: "min(300px,100%)", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top", borderRadius: "14px" }} />
                 <div style={{ flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
                   <h1 style={{ margin: "0", fontSize: "clamp(28px,4vw,40px)", lineHeight: "1.4", fontWeight: "800", color: "var(--text)" }}>
                     {cur.name}

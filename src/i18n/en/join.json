@@ -48,5 +48,6 @@
   "occupationOrOrganisation": "Occupation or organisation",
   "yearlyFee": "Yearly fee",
   "studentDiscount": "{n}% student discount",
-  "studentsPay": "Students pay {fee}"
+  "studentsPay": "Students pay {fee}",
+  "whatOurMembersSay": "What our members say"
 }

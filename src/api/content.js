@@ -278,6 +278,9 @@ function fromApi(data, lang) {
     board: { years: years.length ? years : [latestYear], latestYear, people, messages },
     homeBoard: people.filter((p) => p.year === latestYear),
     sponsors: data.sponsors.map((s) => ({ name: s.name, tier: s.tier, logo: s.logo })),
+    stories: (data.stories || []).map((s) => ({
+      id: s.id, name: text(s, 'name', lang), detail: text(s, 'detail', lang), quote: text(s, 'quote', lang), photo: s.photo || '',
+    })),
     stats: {
       members: settings.stat_members,
       projects: settings.stat_projects,
@@ -341,6 +344,7 @@ function builtIn(lang) {
     board: { years: [2026, 2025, 2024, 2023, 2022, 2021, 2020], latestYear: 2026, people, messages: {} },
     homeBoard: km ? homeBoardKm : homeBoardEn,
     sponsors: STATIC_SPONSORS,
+    stories: [],
     about: null, // the About page keeps its built-in wording
     stats: null, // the home page keeps its designed wording
     contact: CONTACT,

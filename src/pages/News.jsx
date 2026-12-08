@@ -96,7 +96,7 @@ export default function News() {
               <h1 style={{ margin: "0", fontSize: "clamp(28px,4vw,40px)", lineHeight: "1.4", fontWeight: "800", color: "var(--text)" }}>
                 {cur.title}
               </h1>
-              <img src={cur.img} alt="" style={{ display: "block", width: "100%", height: "auto", maxHeight: "420px", objectFit: "cover", borderRadius: "20px" }} />
+              <img src={cur.img} alt="" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", maxHeight: "420px", objectFit: "cover", borderRadius: "20px" }} />
               {cur.illustration && (
                 <div style={{ fontSize: "13px", color: "var(--muted)" }}>
                   {t.placeholderIllustration}

@@ -148,7 +148,7 @@ export default function Projects() {
                 <h1 className="lv7">
                   {cur.title}
                 </h1>
-                <img src={cur.img} alt="" style={{ display: "block", width: "100%", height: "clamp(220px,34vw,440px)", objectFit: "cover", borderRadius: "20px" }} />
+                <img src={cur.img} alt="" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "clamp(220px,34vw,440px)", objectFit: "cover", borderRadius: "20px" }} />
                 <div className="detail">
                   <div style={{ flex: "2 1 440px", display: "flex", flexDirection: "column", gap: "16px" }}>
                     <h2 style={{ margin: "0", fontSize: "24px", lineHeight: "1.5", color: "var(--text)" }}>

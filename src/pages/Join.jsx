@@ -6,6 +6,7 @@ import { useFormSubmit } from '../hooks/useFormSubmit';
 import en from '../i18n/en/join.json';
 import km from '../i18n/km/join.json';
 import { toLocalDigits } from '../utils/digits';
+import MemberStories from '../components/MemberStories';
 
 // value: what is sent to the API. key: its wording in join.json. label/required: the box that asks for the school or company.
 const TYPES = [
@@ -223,6 +224,7 @@ export default function Join() {
               )}
             </div>
           </div>
+          <MemberStories title={t.whatOurMembersSay} />
         </div>
       </main>
     </>

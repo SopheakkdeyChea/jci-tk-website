@@ -9,10 +9,11 @@ import News from './pages/News';
 import Join from './pages/Join';
 import Sponsor from './pages/Sponsor';
 import Register from './pages/Register';
+import Privacy from './pages/Privacy';
 
 const pages = [
   ['', Home], ['about', About], ['events', Events], ['projects', Projects], ['board', Board],
-  ['news', News], ['join', Join], ['sponsor', Sponsor], ['register', Register],
+  ['news', News], ['join', Join], ['sponsor', Sponsor], ['register', Register], ['privacy', Privacy],
 ];
 
 export default function App() {

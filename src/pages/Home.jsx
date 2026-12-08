@@ -57,7 +57,7 @@ export default function Home() {
           labels={lang === 'km' ? { prev: 'មុន', next: 'បន្ទាប់', slide: 'ផ្ទាំង' } : { prev: 'Previous banner', next: 'Next banner', slide: 'Banner' }} />
       ) : (
       <section className="hero">
-        <img src="/images/hero.jpg" alt={t.jciToulKorkMembersGroup} />
+        <img src="/images/hero.jpg" alt={t.jciToulKorkMembersGroup} fetchPriority="high" decoding="async" />
         <div className="hero-text" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div className="lockup">
             <img src="/images/star.png" alt="" width={359} height={347} />
@@ -211,7 +211,7 @@ export default function Home() {
                   <Fragment key={i}>
                     <Link className="cardlink" to={`${to("/board")}?person=${m.id}&year=${m.year}`} aria-label={m.name}>
                     <div style={{ position: "relative" }}>
-                      <img src={m.photo} alt={m.name} style={{ display: "block", width: "100%", height: "360px", objectFit: "cover", objectPosition: "top", borderRadius: "28px" }} />
+                      <img src={m.photo} alt={m.name} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "360px", objectFit: "cover", objectPosition: "top", borderRadius: "28px" }} />
                       <div style={{ position: "absolute", left: "12px", right: "12px", bottom: "12px", background: "var(--surface)", borderRadius: "18px", padding: "12px 16px" }}>
                         <div style={{ fontWeight: "800", fontSize: "17px" }}>
                           {m.name}
