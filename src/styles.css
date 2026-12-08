@@ -94,6 +94,7 @@ main{background:radial-gradient(620px 460px at 0% 0%,var(--glow1),transparent 70
 .detail{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
 .bdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,45%),1fr));gap:16px}
 .lead{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+@media(max-width:700px){.lead{flex-direction:column;align-items:stretch}.lead>img{align-self:center}.lead>div{flex:none!important}}
 .formwrap{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media (min-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid .full{grid-column:1/-1}}
