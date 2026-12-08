@@ -152,6 +152,7 @@ function eventItem(row, lang) {
     date: row.date,
     time: row.time || '',
     venue,
+    about: text(row, 'description', lang),
     mapUrl: row.map_url || '',
     spotsLeft: typeof row.spots_left === 'number' ? row.spots_left : null,
     photos: Array.isArray(row.photos) ? row.photos : [],

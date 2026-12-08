@@ -30,5 +30,9 @@
   "map": "Map",
   "close": "Close",
   "previousPhoto": "Previous photo",
-  "nextPhoto": "Next photo"
+  "nextPhoto": "Next photo",
+  "details": "Details",
+  "detailsAndPhotos": "Details & photos",
+  "aboutThisEvent": "About this event",
+  "photos": "Photos"
 }

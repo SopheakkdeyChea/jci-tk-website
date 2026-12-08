@@ -4,6 +4,7 @@ import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { usePagedFilter } from '../hooks/usePagedFilter';
 import { useState } from 'react';
+import EventDetails from '../components/EventDetails';
 import Lightbox from '../components/Lightbox';
 import { downloadIcs, mapLink } from '../utils/calendar';
 import { srcSet } from '../utils/images';
@@ -15,7 +16,8 @@ export default function Events() {
   const t = lang === 'km' ? km : en;
   const all = useContent().events;
   const [tab, setTab] = useState('upcoming');
-  const [album, setAlbum] = useState(null); // { event, index }
+  const [album, setAlbum] = useState(null); // { event, index }: the photo viewer
+  const [open, setOpen] = useState(null); // the event whose details are open
   const list = usePagedFilter(all[tab], 6, lang);
   const { items: events, empty, pages, paged, atFirst, atLast, goPrev, goNext } = list;
   const upcoming = tab === 'upcoming';
@@ -76,8 +78,8 @@ export default function Events() {
             {events.map((ev, i) => (
               <Fragment key={i}>
                 <article className="lift" style={{ display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "16px", overflow: "hidden" }}>
-                  <div style={{ position: "relative", height: "170px", background: "var(--ph)", color: "var(--ph-text)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>
-                    {ev.image ? <img loading="lazy" decoding="async" src={ev.image} srcSet={srcSet(ev.image)} sizes="(min-width: 780px) 370px, 100vw" alt={ev.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} /> : t.eventPhoto}
+                  <div style={{ position: "relative", height: "200px", background: "var(--ph)", color: "var(--ph-text)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>
+                    {ev.image ? <img loading="lazy" decoding="async" src={ev.image} srcSet={srcSet(ev.image)} sizes="(min-width: 780px) 370px, 100vw" alt={ev.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain" }} /> : t.eventPhoto}
                     <div style={{ position: "absolute", left: "14px", top: "14px", width: "64px", padding: "8px 0", borderRadius: "12px", background: "#FFFFFF", color: "#07142B", display: "flex", flexDirection: "column", alignItems: "center", fontWeight: "800", lineHeight: "1.4" }}>
                       <span style={{ fontSize: "18px" }}>
                         {ev.d}
@@ -106,18 +108,24 @@ export default function Events() {
                     <div style={{ fontSize: "15px", lineHeight: "1.7", color: "var(--muted)" }}>
                       {ev.meta}
                     </div>
+                    {ev.about && (
+                      <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.7", color: "var(--muted)", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{ev.about}</p>
+                    )}
                     {upcoming && (
-                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px", fontSize: "14px", fontWeight: "700" }}>
+                      <>
                         {ev.full ? (
-                          <span style={{ color: "#B42318" }}>{t.full}</span>
+                          <div style={{ fontSize: "14px", fontWeight: "700", color: "#B42318" }}>{t.full}</div>
                         ) : ev.spotsLeft !== null && (
-                          <span style={{ color: ev.spotsLeft <= 5 ? "#B54708" : "var(--muted)" }}>{ev.spotsLeft} {ev.spotsLeft === 1 ? t.spotLeft : t.spotsLeft}</span>
+                          <div style={{ fontSize: "14px", fontWeight: "700", color: ev.spotsLeft <= 5 ? "#B54708" : "var(--muted)" }}>{ev.spotsLeft} {ev.spotsLeft === 1 ? t.spotLeft : t.spotsLeft}</div>
                         )}
-                        <button type="button" className="textlink" onClick={() => downloadIcs(ev)}>{t.addToCalendar}</button>
-                        {mapLink(ev.mapUrl, ev.venue) && (
-                          <a className="textlink" href={mapLink(ev.mapUrl, ev.venue)} target="_blank" rel="noopener noreferrer">{t.map}</a>
-                        )}
-                      </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 18px" }}>
+                          <button type="button" className="textlink" onClick={() => setOpen(ev)}>{t.details}</button>
+                          <button type="button" className="textlink" onClick={() => downloadIcs(ev)}>{t.addToCalendar}</button>
+                          {mapLink(ev.mapUrl, ev.venue) && (
+                            <a className="textlink" href={mapLink(ev.mapUrl, ev.venue)} target="_blank" rel="noopener noreferrer">{t.map}</a>
+                          )}
+                        </div>
+                      </>
                     )}
                     <div style={{ marginTop: "auto", paddingTop: "8px", display: "flex" }}>
                       {upcoming && ev.full && (
@@ -141,11 +149,9 @@ export default function Events() {
                               </a>
                             </>
                           )}
-                          {ev.photos.length > 0 && (
-                            <button type="button" onClick={() => setAlbum({ event: ev, index: 0 })} style={{ flex: "1", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", background: "transparent", color: "var(--text)", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer", marginLeft: ev.hasUrl ? "10px" : "0" }}>
-                              {t.viewPhotos} ({ev.photos.length})
-                            </button>
-                          )}
+                          <button type="button" onClick={() => setOpen(ev)} style={{ flex: "1", minHeight: "48px", borderRadius: "12px", border: "1.5px solid var(--line)", background: "transparent", color: "var(--text)", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer", marginLeft: ev.hasUrl ? "10px" : "0" }}>
+                            {ev.photos.length > 0 ? `${t.detailsAndPhotos} (${ev.photos.length})` : t.details}
+                          </button>
                         </>
                       )}
                     </div>
@@ -179,6 +185,10 @@ export default function Events() {
                 </button>
               </nav>
             </>
+          )}
+          {open && !album && (
+            <EventDetails event={open} upcoming={upcoming} t={t} registerTo={open.id ? `${to("/register")}?event=${open.id}` : to("/register")}
+              onPhoto={(index) => setAlbum({ event: open, index })} onClose={() => setOpen(null)} />
           )}
           {album && (
             <Lightbox photos={album.event.photos} index={album.index} title={album.event.title}

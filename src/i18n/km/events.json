@@ -30,5 +30,9 @@
   "map": "ផែនទី",
   "close": "បិទ",
   "previousPhoto": "រូបភាពមុន",
-  "nextPhoto": "រូបភាពបន្ទាប់"
+  "nextPhoto": "រូបភាពបន្ទាប់",
+  "details": "ព័ត៌មានលម្អិត",
+  "detailsAndPhotos": "ព័ត៌មានលម្អិត និងរូបភាព",
+  "aboutThisEvent": "អំពីព្រឹត្តិការណ៍នេះ",
+  "photos": "រូបភាព"
 }

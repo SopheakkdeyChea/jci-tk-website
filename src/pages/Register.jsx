@@ -3,13 +3,15 @@ import { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { buildContent } from '../api/content';
+import { srcSet } from '../utils/images';
+import { mapLink } from '../utils/calendar';
 import { useFormSubmit } from '../hooks/useFormSubmit';
 import en from '../i18n/en/register.json';
 import km from '../i18n/km/register.json';
 
 const TEXT = {
-  en: { none: 'No events are open for registration right now.', full: 'This event is full.' },
-  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។' },
+  en: { none: 'No events are open for registration right now.', full: 'This event is full.', about: 'About this event', map: 'Map' },
+  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។', about: 'អំពីព្រឹត្តិការណ៍នេះ', map: 'ផែនទី' },
 };
 
 export default function Register() {
@@ -59,6 +61,16 @@ export default function Register() {
               <div style={{ lineHeight: "1.7", color: "var(--muted)" }}>
                 {cur.meta}
               </div>
+              {cur.image && <img src={cur.image} srcSet={srcSet(cur.image)} sizes="(min-width: 780px) 400px, 100vw" alt="" decoding="async" style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px", background: "var(--ph)" }} />}
+              {cur.about && (
+                <div>
+                  <div style={{ fontWeight: "800", lineHeight: "1.6", color: "var(--text)", marginBottom: "4px" }}>{extra.about}</div>
+                  <p style={{ margin: "0", lineHeight: "1.9", color: "var(--muted)", whiteSpace: "pre-line" }}>{cur.about}</p>
+                </div>
+              )}
+              {mapLink(cur.mapUrl, cur.venue) && (
+                <a href={mapLink(cur.mapUrl, cur.venue)} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "700" }}>{extra.map}</a>
+              )}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <span style={{ padding: "3px 12px", borderRadius: "8px", background: "var(--tint)", color: "var(--tint-text)", fontSize: "13px", fontWeight: "700" }}>
                   {cur.label}
