@@ -9,12 +9,13 @@ import News from './pages/News';
 import Join from './pages/Join';
 import Sponsor from './pages/Sponsor';
 import Register from './pages/Register';
+import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import EventDetail from './pages/EventDetail';
 
 const pages = [
   ['', Home], ['about', About], ['events', Events], ['events/:id', EventDetail], ['projects', Projects], ['board', Board],
-  ['news', News], ['join', Join], ['sponsor', Sponsor], ['register', Register], ['privacy', Privacy],
+  ['news', News], ['join', Join], ['sponsor', Sponsor], ['register', Register], ['contact', Contact], ['privacy', Privacy],
 ];
 
 export default function App() {

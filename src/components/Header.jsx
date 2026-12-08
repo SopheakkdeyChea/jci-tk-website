@@ -8,6 +8,7 @@ const NAV = [
   ['/projects', 'Projects', 'គម្រោង'],
   ['/board', 'Board', 'គណៈកម្មាធិការ'],
   ['/news', 'News', 'ព័ត៌មាន'],
+  ['/contact', 'Contact', 'ទាក់ទង'],
 ];
 
 const LANGUAGES = [

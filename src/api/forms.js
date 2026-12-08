@@ -7,6 +7,7 @@ const ENDPOINTS = {
   register: '/api/event-registrations/',
   join: '/api/membership-applications/',
   sponsor: '/api/sponsor-enquiries/',
+  contact: '/api/contact-messages/',
 };
 
 /** Returns { preview: true } when no API is configured, so nothing is sent. */
