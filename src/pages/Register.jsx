@@ -61,15 +61,18 @@ export default function Register() {
               <div style={{ lineHeight: "1.7", color: "var(--muted)" }}>
                 {cur.meta}
               </div>
+              {mapLink(cur.mapUrl, cur.venue) && (
+                <a href={mapLink(cur.mapUrl, cur.venue)} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--text)", fontWeight: "700", fontSize: "15px" }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  {extra.map}
+                </a>
+              )}
               {cur.image && <img src={cur.image} srcSet={srcSet(cur.image)} sizes="(min-width: 780px) 400px, 100vw" alt="" decoding="async" style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px", background: "var(--ph)" }} />}
               {cur.about && (
                 <div>
                   <div style={{ fontWeight: "800", lineHeight: "1.6", color: "var(--text)", marginBottom: "4px" }}>{extra.about}</div>
                   <p style={{ margin: "0", lineHeight: "1.9", color: "var(--muted)", whiteSpace: "pre-line" }}>{cur.about}</p>
                 </div>
-              )}
-              {mapLink(cur.mapUrl, cur.venue) && (
-                <a href={mapLink(cur.mapUrl, cur.venue)} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "700" }}>{extra.map}</a>
               )}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <span style={{ padding: "3px 12px", borderRadius: "8px", background: "var(--tint)", color: "var(--tint-text)", fontSize: "13px", fontWeight: "700" }}>
