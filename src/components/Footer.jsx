@@ -1,10 +1,11 @@
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
+import { toLocalDigits } from '../utils/digits';
 import { SOCIAL } from './socialIcons';
 
 const TEXT = {
-  en: { chapter: 'A local chapter of JCI Cambodia', contact: 'Contact', follow: 'Follow us', info: 'Information', links: ['FAQ', 'Terms & conditions', 'Privacy notice'], copy: 'Copyright © 2026 By JCI Toul Kork. All rights reserved' },
-  km: { chapter: 'សាខាមូលដ្ឋាននៃ JCI Cambodia', contact: 'ទំនាក់ទំនង', follow: 'តាមដានយើង', info: 'ព័ត៌មានទូទៅ', links: ['សំណួរញឹកញាប់', 'លក្ខខណ្ឌប្រើប្រាស់', 'គោលការណ៍ឯកជនភាព'], copy: 'រក្សាសិទ្ធិ © 2026 ដោយ JCI Toul Kork។ រក្សាសិទ្ធិគ្រប់យ៉ាង។' },
+  en: { chapter: 'A local chapter of JCI Cambodia', contact: 'Contact', follow: 'Follow us', info: 'Information', links: ['FAQ', 'Terms & conditions', 'Privacy notice'], copy: 'Copyright © 2026 By JCI Toul Kork. All rights reserved', visited: (n) => `Visited from ${n} ${n === 1 ? 'country' : 'countries'}`, more: (n) => `+${n} more` },
+  km: { chapter: 'សាខាមូលដ្ឋាននៃ JCI Cambodia', contact: 'ទំនាក់ទំនង', follow: 'តាមដានយើង', info: 'ព័ត៌មានទូទៅ', links: ['សំណួរញឹកញាប់', 'លក្ខខណ្ឌប្រើប្រាស់', 'គោលការណ៍ឯកជនភាព'], copy: 'រក្សាសិទ្ធិ © 2026 ដោយ JCI Toul Kork។ រក្សាសិទ្ធិគ្រប់យ៉ាង។', visited: (n) => `មានអ្នកចូលមើលពី ${toLocalDigits(n, 'km')} ប្រទេស`, more: (n) => `+${toLocalDigits(n, 'km')} ទៀត` },
 };
 
 const column = { fontSize: 15, lineHeight: 2.1, color: 'var(--muted)' };
@@ -22,10 +23,30 @@ function SocialIcon({ name, color, path }) {
   );
 }
 
+/** The flags of the countries that visited. Shown only when the admin switches it on. */
+function Visitors({ visitors, lang, t }) {
+  let names = null;
+  try { names = new Intl.DisplayNames([lang === 'km' ? 'km' : 'en'], { type: 'region' }); } catch { /* older browser: the code is used */ }
+  const hidden = visitors.count - visitors.countries.length;
+  return (
+    <div style={{ marginTop: 28, paddingTop: 22, borderTop: '1px solid var(--line)', textAlign: 'center' }}>
+      <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 700, marginBottom: 12 }}>{t.visited(visitors.count)}</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
+        {visitors.countries.map((code) => {
+          const name = names?.of(code) || code;
+          return <img key={code} src={`/flags/world/${code.toLowerCase()}.svg`} alt={name} title={name} width="30" height="22" loading="lazy"
+            style={{ borderRadius: 4, objectFit: 'cover', boxShadow: '0 0 0 1px var(--line)' }} />;
+        })}
+        {hidden > 0 && <span style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 700 }}>{t.more(hidden)}</span>}
+      </div>
+    </div>
+  );
+}
+
 export default function Footer() {
   const { lang } = useSite();
   const t = TEXT[lang];
-  const { contact } = useContent();
+  const { contact, visitors } = useContent();
 
   return (
     <>
@@ -54,6 +75,7 @@ export default function Footer() {
               {t.links.map((link) => <div key={link}>{link}</div>)}
             </div>
           </div>
+          {visitors && visitors.count > 0 && <Visitors visitors={visitors} lang={lang} t={t} />}
         </div>
       </footer>
       <div className="copybar" style={{ background: 'var(--surface)', borderTop: '1px solid var(--line)', color: 'var(--muted)', textAlign: 'center', padding: '20px 84px', fontSize: 16, lineHeight: '22px' }}>

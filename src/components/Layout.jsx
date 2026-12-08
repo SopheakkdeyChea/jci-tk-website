@@ -14,6 +14,16 @@ function Shell() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // Counts one visit per browser session. The website's own server adds the country; nothing personal is sent.
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    try {
+      if (sessionStorage.getItem('jci-visit')) return;
+      sessionStorage.setItem('jci-visit', '1');
+      fetch('/visit', { method: 'POST', keepalive: true }).catch(() => {});
+    } catch { /* storage blocked: skip counting */ }
+  }, []);
+
   return (
     <div className={`site ${dark ? 'theme-dark' : 'theme-light'} lang-${lang}`}>
       <ContentProvider>
