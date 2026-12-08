@@ -104,9 +104,6 @@ export default function Events() {
                     <div style={{ fontSize: "15px", lineHeight: "1.7", color: "var(--muted)" }}>
                       {ev.meta}
                     </div>
-                    {ev.about && (
-                      <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.7", color: "var(--muted)", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{ev.about}</p>
-                    )}
                     {upcoming && (
                       <>
                         {ev.full ? (
