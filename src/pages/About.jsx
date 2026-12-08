@@ -115,7 +115,7 @@ export default function About() {
             <Link to={to("/board")} style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 22px", borderRadius: "8px", fontWeight: "800", border: "1.5px solid var(--line)", color: "var(--text)" }}>
               {t.meetTheBoard}
             </Link>
-            <Link to={to("/")} style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 22px", borderRadius: "8px", fontWeight: "800", background: "#FFC53D", color: "#07142B" }}>
+            <Link to={to("/join")} style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 22px", borderRadius: "8px", fontWeight: "800", background: "#FFC53D", color: "#07142B" }}>
               {t.becomeAMember}
             </Link>
           </div>
