@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
+import { useScrollTopOnOpen } from '../hooks/useScrollTopOnOpen';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { BOARD_GROUPS } from '../api/content';
@@ -17,6 +18,7 @@ export default function Board() {
   const wanted = board.people.find((p) => String(p.id) === params.get('person') && (!params.get('year') || String(p.year) === params.get('year')));
   const [year, setYear] = useState(wanted ? wanted.year : board.latestYear);
   const [openId, setOpen] = useState(wanted ? wanted.id : -1);
+  useScrollTopOnOpen(openId);
   const [group, setGroup] = useState('all');
   const [yearsOpen, setYearsOpen] = useState(false);
 

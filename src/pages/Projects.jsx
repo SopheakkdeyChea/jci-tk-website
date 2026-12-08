@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
+import { useScrollTopOnOpen } from '../hooks/useScrollTopOnOpen';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { usePagedFilter } from '../hooks/usePagedFilter';
@@ -13,6 +14,7 @@ export default function Projects() {
   const all = useContent().projects;
   const [params, setParams] = useSearchParams();
   const [openId, setOpenId] = useState(() => { const n = Number(params.get('open')); return Number.isInteger(n) && n >= 0 && n < all.length && params.get('open') !== null ? n : -1; });
+  useScrollTopOnOpen(openId);
   const list = usePagedFilter(all.map((p, id) => ({ ...p, open: () => setOpenId(id) })), 6, lang);
   const { items: projects, empty, pages, paged, atFirst, atLast, goPrev, goNext } = list;
   const isList = openId < 0 || all.length === 0;

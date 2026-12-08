@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
+import { useScrollTopOnOpen } from '../hooks/useScrollTopOnOpen';
 import { useSite } from '../context/SiteContext';
 import { useContent } from '../context/ContentContext';
 import { toLocalDigits } from '../utils/digits';
@@ -14,6 +15,7 @@ export default function News() {
   const [page, setPage] = useState(1);
   const [params, setParams] = useSearchParams();
   const [openId, setOpenId] = useState(() => { const n = Number(params.get('open')); return Number.isInteger(n) && n >= 0 && n < items.length && params.get('open') !== null ? n : -1; });
+  useScrollTopOnOpen(openId);
   const size = 3;
   const news = items.map((x, i) => ({ ...x, open: () => setOpenId(i) })).slice((page - 1) * size, page * size);
   const pages = Array.from({ length: Math.ceil(items.length / size) }, (_, i) => {
