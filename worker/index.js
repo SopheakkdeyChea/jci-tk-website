@@ -2,20 +2,28 @@
 // Cloudflare tells the Worker which country the visitor is in. We pass that country (nothing else) on to the API.
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|telegram|whatsapp|headless|lighthouse/i;
 
-/** Sends one visit to the API. Resolves to the API's HTTP status, or a word saying why it could not be sent. */
+/** Sends one visit to the API. Resolves to the API's HTTP status, or a word saying why it could not be sent.
+ *  A sleeping API (free hosting) can take a while to wake, so one slow or failed try is repeated once. */
 async function forward(env, country) {
   if (!env.API_URL) return 'API_URL is missing in the Worker';
   if (!env.VISIT_INGEST_KEY) return 'VISIT_INGEST_KEY secret is missing in the Worker';
-  try {
-    const response = await fetch(`${env.API_URL.replace(/\/$/, '')}/api/public/visit/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Visit-Key': env.VISIT_INGEST_KEY },
-      body: JSON.stringify({ country }),
-    });
-    return response.status;
-  } catch (error) {
-    return `could not reach the API (${error.message})`;
+  let result;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const response = await fetch(`${env.API_URL.replace(/\/$/, '')}/api/public/visit/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Visit-Key': env.VISIT_INGEST_KEY },
+        body: JSON.stringify({ country }),
+        signal: AbortSignal.timeout(12000),
+      });
+      result = response.status;
+      if (result < 500) break; // saved, or refused for a reason that trying again will not change
+    } catch (error) {
+      result = `could not reach the API (${error.name})`;
+    }
   }
+  if (result !== 204) console.warn(`Visit not saved: ${result}`); // shows under Observability, Logs in Cloudflare
+  return result;
 }
 
 const explain = (result) => {
