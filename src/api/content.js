@@ -136,6 +136,14 @@ function clockTime(time, lang) {
 
 /* ---------- API rows → the shapes the pages draw ---------- */
 
+/* "$25" or "$25.50"; Khmer reads "២៥ ដុល្លារ". Free (no price) is "Free" / "ឥតគិតថ្លៃ". */
+function priceText(price, lang) {
+  const n = Number(price);
+  if (!(n > 0)) return lang === 'km' ? 'ឥតគិតថ្លៃ' : 'Free';
+  const shown = Number.isInteger(n) ? String(n) : n.toFixed(2);
+  return lang === 'km' ? `${toLocalDigits(shown, 'km')} ដុល្លារ` : `$${shown}`;
+}
+
 function eventItem(row, lang) {
   const [, m, d] = dateParts(row.date);
   const cat = row.category.toLowerCase();
@@ -156,6 +164,8 @@ function eventItem(row, lang) {
     about: text(row, 'description', lang),
     mapUrl: row.map_url || '',
     video: row.video_url || '',
+    paid: Number(row.ticket_price) > 0,
+    price: row.ticket_price === undefined ? '' : priceText(row.ticket_price, lang),
     spotsLeft: typeof row.spots_left === 'number' ? row.spots_left : null,
     photos: Array.isArray(row.photos) ? row.photos : [],
     image: row.image || '',
