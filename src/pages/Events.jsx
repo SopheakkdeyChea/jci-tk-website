@@ -107,6 +107,9 @@ export default function Events() {
                     {upcoming && ev.price && (
                       <div style={{ fontSize: "15px", fontWeight: "800", color: "var(--text)" }}>{ev.price}{ev.paid ? ` ${lang === "km" ? "ក្នុងម្នាក់" : "per person"}` : ""}</div>
                     )}
+                    {upcoming && ev.discountNote && (
+                      <div style={{ fontSize: "14px", color: "var(--muted)" }}>{ev.discountNote}</div>
+                    )}
                     {upcoming && (
                       <>
                         {ev.full ? (

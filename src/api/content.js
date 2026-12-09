@@ -144,6 +144,33 @@ function priceText(price, lang) {
   return lang === 'km' ? `${toLocalDigits(shown, 'km')} ដុល្លារ` : `$${shown}`;
 }
 
+const PRICE_WORDS = {
+  en: { 'JCI member': 'JCI member', Student: 'Student' },
+  km: { 'JCI member': 'សមាជិក JCI', Student: 'និស្សិត' },
+};
+
+/** What each kind of visitor pays. An empty member or student price means the normal ticket price. */
+function eventPrices(row, lang) {
+  if (row.ticket_price === undefined) return { price: '', paid: false, byType: {}, paidBy: {}, discountNote: '' };
+  const base = row.ticket_price;
+  const own = { 'JCI member': row.member_price ?? base, Student: row.student_price ?? base };
+  const byType = { Guest: priceText(base, lang) };
+  const paidBy = { Guest: Number(base) > 0 };
+  const notes = [];
+  for (const [type, value] of Object.entries(own)) {
+    byType[type] = priceText(value, lang);
+    paidBy[type] = Number(value) > 0;
+    if (Number(value || 0) !== Number(base || 0)) notes.push(`${PRICE_WORDS[lang][type]} ${byType[type]}`);
+  }
+  return {
+    price: byType.Guest,
+    paid: [base, ...Object.values(own)].some((v) => Number(v) > 0),
+    byType,
+    paidBy,
+    discountNote: notes.join(' · '),
+  };
+}
+
 function eventItem(row, lang) {
   const [, m, d] = dateParts(row.date);
   const cat = row.category.toLowerCase();
@@ -164,8 +191,7 @@ function eventItem(row, lang) {
     about: text(row, 'description', lang),
     mapUrl: row.map_url || '',
     video: row.video_url || '',
-    paid: Number(row.ticket_price) > 0,
-    price: row.ticket_price === undefined ? '' : priceText(row.ticket_price, lang),
+    ...eventPrices(row, lang),
     spotsLeft: typeof row.spots_left === 'number' ? row.spots_left : null,
     photos: Array.isArray(row.photos) ? row.photos : [],
     image: row.image || '',

@@ -28,6 +28,7 @@ export default function EventDetail() {
         <h1 className="lv6" style={{ margin: 0 }}>{ev.title}</h1>
         <div style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--muted)' }}>{ev.meta}</div>
         {upcoming && ev.price && <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)' }}>{ev.price}{ev.paid ? ` ${lang === 'km' ? 'ក្នុងម្នាក់' : 'per person'}` : ''}</div>}
+        {upcoming && ev.discountNote && <div style={{ fontSize: 16, color: 'var(--muted)' }}>{ev.discountNote}</div>}
         {ev.image && (
           <img src={ev.image} srcSet={srcSet(ev.image)} sizes="(min-width: 860px) 820px, 100vw" alt={ev.title} fetchPriority="high" decoding="async"
             style={{ display: 'block', width: '100%', maxHeight: 520, objectFit: 'contain', borderRadius: 16, background: 'var(--ph)' }} />

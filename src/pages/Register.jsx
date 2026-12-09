@@ -11,8 +11,8 @@ import en from '../i18n/en/register.json';
 import km from '../i18n/km/register.json';
 
 const TEXT = {
-  en: { none: 'No events are open for registration right now.', full: 'This event is full.', about: 'About this event', map: 'Map', price: 'Ticket price', perPerson: 'per person', payNote: 'Ticket price' },
-  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។', about: 'អំពីព្រឹត្តិការណ៍នេះ', map: 'ផែនទី', price: 'តម្លៃសំបុត្រ', perPerson: 'ក្នុងម្នាក់', payNote: 'តម្លៃសំបុត្រ' },
+  en: { none: 'No events are open for registration right now.', full: 'This event is full.', about: 'About this event', map: 'Map', price: 'Ticket price', perPerson: 'per person', guestPrice: 'Guest', payNote: 'Ticket price' },
+  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។', about: 'អំពីព្រឹត្តិការណ៍នេះ', map: 'ផែនទី', price: 'តម្លៃសំបុត្រ', perPerson: 'ក្នុងម្នាក់', guestPrice: 'ភ្ញៀវ', payNote: 'តម្លៃសំបុត្រ' },
 };
 
 export default function Register() {
@@ -20,6 +20,7 @@ export default function Register() {
   const t = lang === 'km' ? km : en;
   const events = useContent().registerEvents;
   const [params] = useSearchParams();
+  const [you, setYou] = useState('JCI member');
   const [pick, setPick] = useState(() => Math.max(0, events.findIndex((ev) => String(ev.id) === params.get('event'))));
   const cur = events[pick];
   const choose = (e) => setPick(Number(e.target.value));
@@ -65,10 +66,11 @@ export default function Register() {
               {cur.price && (
                 <div style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "baseline", gap: "8px", padding: "8px 16px", borderRadius: "12px", background: "var(--tint)", color: "var(--tint-text)" }}>
                   <span style={{ fontWeight: "700" }}>{extra.price}</span>
-                  <span style={{ fontSize: "22px", fontWeight: "800", lineHeight: "1.4" }}>{cur.price}</span>
-                  {cur.paid && <span style={{ fontSize: "14px", fontWeight: "700" }}>{extra.perPerson}</span>}
+                  <span style={{ fontSize: "22px", fontWeight: "800", lineHeight: "1.4" }}>{cur.byType?.[you] || cur.price}</span>
+                  {cur.paidBy?.[you] && <span style={{ fontSize: "14px", fontWeight: "700" }}>{extra.perPerson}</span>}
                 </div>
               )}
+              {cur.discountNote && <div style={{ fontSize: "14px", lineHeight: "1.7", color: "var(--muted)" }}>{cur.paid ? `${extra.guestPrice} ${cur.price} · ${cur.discountNote}` : cur.discountNote}</div>}
               {mapLink(cur.mapUrl, cur.venue) && (
                 <a href={mapLink(cur.mapUrl, cur.venue)} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", borderRadius: "12px", border: "1.5px solid var(--line)", color: "var(--text)", fontWeight: "700", fontSize: "15px" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
@@ -128,9 +130,12 @@ export default function Register() {
                       </label>
                       <label className="fld half">
                         {t.youAre}
-                        <select name="you_are" required>
+                        <select name="you_are" required value={you} onChange={(e) => setYou(e.target.value)}>
                           <option value="JCI member">
                             {t.jciMember}
+                          </option>
+                          <option value="Student">
+                            {t.student}
                           </option>
                           <option value="Guest">
                             {t.guest}
@@ -146,7 +151,7 @@ export default function Register() {
                       <input type="checkbox" style={{ width: "20px", height: "20px", flex: "none" }} name="consent" required />
                       {t.iAgreeThatJciToul}
                     </label>
-                    {cur.paid && <p style={{ margin: 0, fontWeight: 700, color: "var(--text)" }}>{extra.payNote}: {cur.price} {extra.perPerson}</p>}
+                    {cur.paid && <p style={{ margin: 0, fontWeight: 700, color: "var(--text)" }}>{extra.payNote}: {cur.byType?.[you] || cur.price}{cur.paidBy?.[you] ? ` ${extra.perPerson}` : ""}</p>}
                     {cur.full && <p role="status" style={{ margin: 0, fontWeight: 700 }}>{extra.full}</p>}
                     <button type="submit" disabled={cur.full} style={{ minHeight: "52px", border: "0", borderRadius: "12px", background: "#FFC53D", color: "#07142B", font: "inherit", fontWeight: "800", fontSize: "16px", cursor: cur.full ? "not-allowed" : "pointer", opacity: cur.full ? 0.5 : 1 }}>
                       {t.confirmRegistration}
