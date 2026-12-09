@@ -1,4 +1,7 @@
-// Runs in front of the website on Cloudflare. Only /visit and /visit/event come here; every other address is served from ./dist.
+import { PREVIEW_BOTS, previewResponse } from './preview.js';
+
+// Runs in front of the website on Cloudflare. Only /visit, /visit/event and the pages that can be shared as a link card
+// (an event, a news story, a project) come here; every other address is served straight from ./dist.
 // Cloudflare tells the Worker where the visitor is and the browser says what it is. We pass on counters' worth of detail:
 // no IP address, no cookie and no visitor id leave this file.
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|telegram|whatsapp|headless|lighthouse/i;
@@ -73,7 +76,14 @@ const quiet = (status, result) => new Response(null, { status, headers: { 'Cache
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname !== '/visit' && url.pathname !== '/visit/event') return env.ASSETS.fetch(request);
+    if (url.pathname !== '/visit' && url.pathname !== '/visit/event') {
+      // Link cards: chat apps get the page with this item's title, text and picture in its meta tags. People get the normal page.
+      if (request.method === 'GET' && PREVIEW_BOTS.test(request.headers.get('User-Agent') || '')) {
+        const card = await previewResponse(request, env);
+        if (card) return card;
+      }
+      return env.ASSETS.fetch(request);
+    }
 
     // Open /visit?test=1 in a browser to see whether counting works. It counts one visit from you.
     if (url.pathname === '/visit' && request.method === 'GET' && url.searchParams.get('test') === '1') {
