@@ -21,7 +21,11 @@ export async function submitForm(kind, data) {
     headers: hasFile ? {} : { 'Content-Type': 'application/json' },
     body,
   });
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  if (!response.ok) {
+    const failure = new Error(`Request failed: ${response.status}`);
+    failure.body = await response.json().catch(() => ({})); // field messages from the server, when it sent any
+    throw failure;
+  }
   trackClick(`form-${kind}`); // counts a sent form, nothing of what was typed
   const answer = await response.json().catch(() => ({}));
   return { preview: false, reference: typeof answer.reference === 'string' ? answer.reference : '' };

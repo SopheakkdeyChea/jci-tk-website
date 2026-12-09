@@ -11,8 +11,8 @@ import en from '../i18n/en/register.json';
 import km from '../i18n/km/register.json';
 
 const TEXT = {
-  en: { none: 'No events are open for registration right now.', full: 'This event is full.', about: 'About this event', map: 'Map', price: 'Ticket price', perPerson: 'per person', guestPrice: 'Guest', payNote: 'Ticket price' },
-  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។', about: 'អំពីព្រឹត្តិការណ៍នេះ', map: 'ផែនទី', price: 'តម្លៃសំបុត្រ', perPerson: 'ក្នុងម្នាក់', guestPrice: 'ភ្ញៀវ', payNote: 'តម្លៃសំបុត្រ' },
+  en: { none: 'No events are open for registration right now.', full: 'This event is full.', about: 'About this event', map: 'Map', price: 'Ticket price', perPerson: 'per person', guestPrice: 'Guest', payNote: 'Ticket price', duplicate: 'You are already registered for this event with this email.' },
+  km: { none: 'បច្ចុប្បន្នមិនទាន់មានព្រឹត្តិការណ៍ទទួលចុះឈ្មោះទេ។', full: 'ព្រឹត្តិការណ៍នេះពេញហើយ។', about: 'អំពីព្រឹត្តិការណ៍នេះ', map: 'ផែនទី', price: 'តម្លៃសំបុត្រ', perPerson: 'ក្នុងម្នាក់', guestPrice: 'ភ្ញៀវ', payNote: 'តម្លៃសំបុត្រ', duplicate: 'អ៊ីមែលនេះបានចុះឈ្មោះសម្រាប់ព្រឹត្តិការណ៍នេះរួចហើយ។' },
 };
 
 export default function Register() {
@@ -24,7 +24,7 @@ export default function Register() {
   const [pick, setPick] = useState(() => Math.max(0, events.findIndex((ev) => String(ev.id) === params.get('event'))));
   const cur = events[pick];
   const choose = (e) => setPick(Number(e.target.value));
-  const { editing, sent, preview, error, sending, send, reset, reference, submitted } = useFormSubmit('register');
+  const { editing, sent, preview, error, problem, sending, send, reset, reference, submitted } = useFormSubmit('register');
   const notice = preview ? t.previewNotice : '';
   const extra = TEXT[lang];
 
@@ -152,6 +152,7 @@ export default function Register() {
                       {t.iAgreeThatJciToul}
                     </label>
                     {cur.paid && <p style={{ margin: 0, fontWeight: 700, color: "var(--text)" }}>{extra.payNote}: {cur.byType?.[you] || cur.price}{cur.paidBy?.[you] ? ` ${extra.perPerson}` : ""}</p>}
+                    {error && <p role="alert" style={{ margin: 0, fontWeight: 700, color: "#B42318" }}>{problem?.email?.some?.((m) => /already/i.test(m)) ? extra.duplicate : problem?.detail || t.sendError}</p>}
                     {cur.full && <p role="status" style={{ margin: 0, fontWeight: 700 }}>{extra.full}</p>}
                     <button type="submit" disabled={cur.full} style={{ minHeight: "52px", border: "0", borderRadius: "12px", background: "#FFC53D", color: "#07142B", font: "inherit", fontWeight: "800", fontSize: "16px", cursor: cur.full ? "not-allowed" : "pointer", opacity: cur.full ? 0.5 : 1 }}>
                       {t.confirmRegistration}
